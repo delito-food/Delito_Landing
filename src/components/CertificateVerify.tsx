@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Search, Loader2, ShieldCheck } from "lucide-react";
 import { getCertificateById, type CertificateRecord } from "@/lib/certificates";
 import CertificateResultCard, { CertificateNotFound } from "@/components/CertificateResultCard";
 
@@ -27,7 +25,7 @@ export default function CertificateVerify({ initialId }: CertificateVerifyProps)
       setResult(cert);
       setSearched(true);
     } catch {
-      setError("Something went wrong while verifying this certificate. Please try again.");
+      setError("We couldn't check this certificate right now. Check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -35,9 +33,10 @@ export default function CertificateVerify({ initialId }: CertificateVerifyProps)
 
   useEffect(() => {
     if (initialId) {
+      // Direct /certificate/[id] links verify straight away.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       runSearch(initialId);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialId]);
 
   function handleSubmit(e: React.FormEvent) {
@@ -46,41 +45,40 @@ export default function CertificateVerify({ initialId }: CertificateVerifyProps)
   }
 
   return (
-    <div className="max-w-2xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-8"
-      >
-        <div className="w-14 h-14 rounded-2xl bg-green-pale flex items-center justify-center mx-auto mb-4">
-          <ShieldCheck className="w-7 h-7 text-green-dark" />
+    <section className="wrap page-head" style={{ paddingBottom: "96px" }}>
+      <div style={{ maxWidth: "780px" }}>
+        <h1 className="h1">Verify a Delito certificate</h1>
+        <p className="lead">Enter the certificate ID printed on the document to confirm that Delito issued it.</p>
+
+        <form onSubmit={handleSubmit} className="form-row" style={{ marginTop: "36px" }}>
+          <label htmlFor="certificate-id" className="sr-only">
+            Certificate ID
+          </label>
+          <input
+            id="certificate-id"
+            value={inputId}
+            onChange={(e) => setInputId(e.target.value)}
+            placeholder="For example DELITO-INT-2026-001"
+            autoComplete="off"
+            spellCheck={false}
+            className="field"
+            style={{ letterSpacing: ".02em" }}
+          />
+          <button type="submit" className="btn btn-g" disabled={loading || !inputId.trim()} style={{ flex: "none", padding: "0 30px" }}>
+            {loading ? "Checking…" : "Verify"}
+          </button>
+        </form>
+
+        {error && (
+          <p role="alert" style={{ margin: "16px 0 0", color: "#A12A22", fontSize: "15px" }}>
+            {error}
+          </p>
+        )}
+
+        <div aria-live="polite">
+          {!loading && searched && (result ? <CertificateResultCard certificate={result} /> : <CertificateNotFound />)}
         </div>
-        <h1 className="text-2xl md:text-3xl font-bold text-text-main mb-2">Verify a Delito Certificate</h1>
-        <p className="text-text-muted text-sm md:text-base">
-          Enter the Certificate ID printed on the document to confirm it was legitimately issued by Delito.
-        </p>
-      </motion.div>
-
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 mb-8">
-        <input
-          value={inputId}
-          onChange={(e) => setInputId(e.target.value)}
-          placeholder="e.g. DELITO-INT-2026-001"
-          className="flex-1 px-5 py-3 rounded-full border border-gray-200 focus:border-green-mid focus:outline-none text-sm font-mono tracking-wide"
-        />
-        <button
-          type="submit"
-          disabled={loading || !inputId.trim()}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-green-dark text-white font-semibold text-sm hover:bg-green-mid transition-colors disabled:opacity-50"
-        >
-          {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
-          Verify
-        </button>
-      </form>
-
-      {error && <p className="text-center text-sm text-red-600 mb-6">{error}</p>}
-
-      {!loading && searched && (result ? <CertificateResultCard certificate={result} /> : <CertificateNotFound />)}
-    </div>
+      </div>
+    </section>
   );
 }

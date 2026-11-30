@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import CertificateVerify from "@/components/CertificateVerify";
 
 export const metadata: Metadata = {
-  title: "Certificate Verification | Delito",
+  title: "Certificate Verification",
   description: "View and verify the authenticity of this Delito-issued certificate.",
   robots: { index: false, follow: false },
 };
@@ -19,7 +19,7 @@ export default async function CertificateDetailPage({
   return (
     <>
       <Navbar />
-      <main className="min-h-[70vh] bg-[#f8fdf8] py-16 px-4 sm:px-6 lg:px-8">
+      <main className="flex-1">
         <CertificateVerify initialId={decodeURIComponent(id)} />
       </main>
       <Footer />

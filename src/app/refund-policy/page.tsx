@@ -1,33 +1,28 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { RefreshCw, Clock, ShieldCheck, AlertCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Refund & Cancellation Policy | Delito",
+  title: "Refund & Cancellation Policy",
   description:
     "Learn about Delito's refund, cancellation, and return policy for food orders, payments, and vendor settlements.",
 };
 
 const highlights = [
   {
-    icon: <Clock className="w-6 h-6" />,
-    title: "5–7 Business Days",
+    title: "5–7 business days",
     desc: "Standard refund processing time to your original payment method.",
   },
   {
-    icon: <ShieldCheck className="w-6 h-6" />,
-    title: "Secure Refunds",
+    title: "Secure refunds",
     desc: "All refunds are processed through our secure, PCI-DSS compliant payment gateway.",
   },
   {
-    icon: <RefreshCw className="w-6 h-6" />,
     title: "Instant Delito Credits",
     desc: "Opt for Delito Credits as an instant alternative to bank refunds, valid for 90 days.",
   },
   {
-    icon: <AlertCircle className="w-6 h-6" />,
-    title: "Report Within 24 Hours",
+    title: "Report within 24 hours",
     desc: "Issues like wrong or poor-quality food must be reported within 24 hours of delivery.",
   },
 ];
@@ -176,103 +171,86 @@ const sections = [
 
 function renderLine(line: string) {
   const parts = line.split(/\*\*(.*?)\*\*/g);
-  return parts.map((part, i) =>
-    i % 2 === 1 ? (
-      <strong key={i} className="font-semibold text-gray-900">
-        {part}
-      </strong>
-    ) : (
-      <span key={i}>{part}</span>
-    )
-  );
+  return parts.map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : <span key={i}>{part}</span>));
 }
+
+const sectionId = (title: string) =>
+  title.toLowerCase().replace(/^part ([abc]).*/, "part-$1").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export default function RefundPolicyPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[#f8fdf8]">
-        {/* Hero */}
-        <section className="bg-green-dark text-white py-16 md:py-20">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 text-sm mb-6">
-              <RefreshCw className="w-4 h-4 text-yellow" />
-              <span>Refund &amp; Cancellation</span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">
-              Refund &amp; Cancellation{" "}
-              <span className="text-yellow">Policy</span>
-            </h1>
-            <p className="text-white/70 text-base md:text-lg max-w-2xl mx-auto">
-              We want every order to be perfect. If something goes wrong, here&apos;s exactly how we make it right.
-            </p>
-            <p className="text-white/50 text-xs mt-3">Effective Date: April 26, 2026 · Version 1.0</p>
-          </div>
-        </section>
-
-        {/* Highlights */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {highlights.map((h, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex flex-col gap-2"
-              >
-                <div className="text-green-dark">{h.icon}</div>
-                <p className="font-semibold text-sm text-gray-900">{h.title}</p>
-                <p className="text-xs text-gray-500 leading-relaxed">{h.desc}</p>
+      <main className="flex-1">
+        <section className="wrap page-head">
+          <h1 className="h1">Refund and cancellation policy</h1>
+          <p className="lead">We want every order to be perfect. If something goes wrong, this is exactly how we make it right.</p>
+          <p className="page-meta">Effective 26 April 2026, version 1.0</p>
+          <div className="rules four" style={{ marginTop: "48px" }}>
+            {highlights.map((h) => (
+              <div className="rule" key={h.title} style={{ paddingBottom: "8px" }}>
+                <h3>{h.title}</h3>
+                <p>{h.desc}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Policy Sections */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-6">
-          {sections.map((sec) =>
-            (sec as { subsections?: boolean }).subsections ? (
-              <div key={sec.title} className="pt-4">
-                <h2 className="text-lg font-bold text-green-dark border-b border-green-dark/20 pb-2">
+        <div className="wrap doc">
+          <nav className="doc-nav" aria-label="Policy sections">
+            {sections.map((sec) =>
+              (sec as { subsections?: boolean }).subsections ? (
+                <p className="group" key={sec.title}>
+                  {sec.title.split(" — ")[1] ?? sec.title}
+                </p>
+              ) : (
+                <a key={sec.title} href={`#${sectionId(sec.title)}`}>
                   {sec.title}
-                </h2>
-              </div>
-            ) : (
-              <div
-                key={sec.title}
-                className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 md:p-8"
-              >
-                <h2 className="text-base md:text-lg font-bold text-gray-900 mb-4">
-                  {sec.title}
-                </h2>
-                <ul className="space-y-2">
-                  {sec.content.map((line, idx) => (
-                    <li key={idx} className="text-sm text-gray-600 leading-relaxed">
-                      {renderLine(line)}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          )}
-        </section>
+                </a>
+              )
+            )}
+          </nav>
 
-        {/* Contact CTA */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="bg-green-dark rounded-3xl p-8 text-center text-white">
-            <h3 className="text-xl font-bold mb-2">Need help with a refund?</h3>
-            <p className="text-white/70 mb-2 text-sm">
-              Our support team is available Monday–Sunday, 8:00 AM – 11:00 PM IST.
-            </p>
-            <p className="text-white/50 text-xs mb-5">
-              Vendors: vendors@delito.com · Delivery Partners: riders@delito.com
-            </p>
-            <a
-              href="mailto:support@delito.com"
-              className="inline-block bg-yellow text-green-dark font-semibold px-6 py-3 rounded-full text-sm hover:opacity-90 transition-opacity"
-            >
-              Contact Support
-            </a>
+          <div className="doc-body">
+            {sections.map((sec) =>
+              (sec as { subsections?: boolean }).subsections ? (
+                <h2 key={sec.title} id={sectionId(sec.title)} className="doc-part">
+                  {sec.title.replace(" — ", ": ")}
+                </h2>
+              ) : (
+                <section key={sec.title} id={sectionId(sec.title)} className="doc-sec prose">
+                  <h2>{sec.title}</h2>
+                  <ul>
+                    {sec.content.map((line, idx) =>
+                      line.trim().endsWith(":") ? (
+                        <li key={idx} className="plain">
+                          {renderLine(line)}
+                        </li>
+                      ) : (
+                        <li key={idx}>{renderLine(line.replace(/^•\s*/, ""))}</li>
+                      )
+                    )}
+                  </ul>
+                </section>
+              )
+            )}
+
+            <div className="band">
+              <div>
+                <h2>Need help with a refund?</h2>
+                <p>Our support team is available Monday to Sunday, 8:00 AM to 11:00 PM IST.</p>
+                <p style={{ marginTop: "6px", fontSize: "15px" }}>
+                  Vendors: vendors@delito.com. Delivery partners: riders@delito.com
+                </p>
+              </div>
+              <div className="band-actions">
+                <a className="btn btn-w" href="mailto:support@delito.com">
+                  Contact support
+                </a>
+              </div>
+            </div>
           </div>
-        </section>
+        </div>
       </main>
       <Footer />
     </>

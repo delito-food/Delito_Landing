@@ -1,23 +1,25 @@
 "use client";
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Loader2 } from 'lucide-react';
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 
+/* Segment order and angles must match the playSpinWheel cloud function, which returns the winning index. */
 const SEGMENTS = [
-  { name: "Small Win", coins: 25, color: "#166534", textColor: "#ffffff" },
-  { name: "Lucky", coins: 50, color: "#22c55e", textColor: "#ffffff" },
-  { name: "Nice!", coins: 75, color: "#86efac", textColor: "#064e3b" },
-  { name: "Big Win", coins: 100, color: "#dcfce7", textColor: "#064e3b" },
-  { name: "Super Win", coins: 150, color: "#166534", textColor: "#ffffff" },
-  { name: "Mega Win", coins: 250, color: "#22c55e", textColor: "#ffffff" },
-  { name: "Jackpot", coins: 500, color: "#86efac", textColor: "#064e3b" },
-  { name: "BIG JACKPOT", coins: 1000, color: "#dcfce7", textColor: "#064e3b" },
+  { name: "Small Win", coins: 25, color: "#0E3F18", textColor: "#ffffff" },
+  { name: "Lucky", coins: 50, color: "#187427", textColor: "#ffffff" },
+  { name: "Nice!", coins: 75, color: "#FFCC00", textColor: "#0E3F18" },
+  { name: "Big Win", coins: 100, color: "#EEF5EA", textColor: "#0E3F18" },
+  { name: "Super Win", coins: 150, color: "#0E3F18", textColor: "#ffffff" },
+  { name: "Mega Win", coins: 250, color: "#187427", textColor: "#ffffff" },
+  { name: "Jackpot", coins: 500, color: "#FFCC00", textColor: "#0E3F18" },
+  { name: "BIG JACKPOT", coins: 1000, color: "#EEF5EA", textColor: "#0E3F18" },
 ];
 
+export type SpinReward = { index: number; name: string; coins: number };
+
 interface SpinWheelProps {
-  onSpinResult: (reward: any) => void;
-  playSpinFn: () => Promise<any>;
+  onSpinResult: (reward: SpinReward) => void;
+  playSpinFn: () => Promise<SpinReward>;
   disabled: boolean;
 }
 
@@ -32,108 +34,101 @@ export default function SpinWheel({ onSpinResult, playSpinFn, disabled }: SpinWh
     try {
       // 1. Call backend to get the result before starting the animation
       const result = await playSpinFn();
-      // Assume result contains the index of the segment it should land on
-      const targetIndex = result.index; 
+      const targetIndex = result.index;
 
-      // 2. Calculate rotation
-      const spins = 5; // number of full rotations
+      // 2. Calculate rotation so the winning segment stops under the pointer at the top
+      const spins = 5;
       const segmentAngle = 360 / SEGMENTS.length;
-      
-      // We want to subtract the targetIndex * segmentAngle so that the correct segment is at the top (0 degrees).
-      // We also offset by half the segment angle because our segments start from 0deg.
       const offsetToCenter = segmentAngle / 2;
       const randomOffset = Math.floor(Math.random() * (segmentAngle - 10)) - (segmentAngle / 2 - 5);
-      
-      const targetRotation = rotation + (360 * spins) - (targetIndex * segmentAngle) - offsetToCenter + randomOffset - (rotation % 360);
+      const targetRotation =
+        rotation + 360 * spins - targetIndex * segmentAngle - offsetToCenter + randomOffset - (rotation % 360);
 
       setRotation(targetRotation);
 
-      // Wait for animation to finish (duration is 5s)
+      // Wait for the 5s animation to finish
       setTimeout(() => {
         setIsSpinning(false);
         onSpinResult(result);
       }, 5000);
-
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error(error);
       setIsSpinning(false);
-      alert(error.message || "Failed to spin. Please try again or check if you have spins available.");
+      alert(
+        (error instanceof Error && error.message) ||
+          "Failed to spin. Please try again or check if you have spins available."
+      );
     }
   };
 
-  return (
-    <div className="relative flex flex-col items-center py-8">
-      {/* Pointer */}
-      <div className="absolute top-4 z-10 w-8 h-8 bg-green-900 transform rotate-45 border-4 border-white shadow-[0px_8px_0px_0px_rgba(22,101,52,1)]" />
-      
-      <div className="relative w-[300px] h-[300px] md:w-[400px] md:h-[400px] rounded-full p-2 bg-green-800 shadow-[0px_16px_0px_0px_rgba(20,83,45,1)]">
-        <motion.div 
-          className="w-full h-full rounded-full relative overflow-hidden border-4 border-green-900 bg-white"
-          animate={{ rotate: rotation }}
-          transition={{ duration: 5, ease: [0.15, 0.85, 0.35, 1] }} // smooth deceleration
-        >
-          {SEGMENTS.map((segment, idx) => {
-            const angle = 360 / SEGMENTS.length;
-            const rotationAngle = idx * angle;
-            // CSS conic-gradient is cleaner for pie charts than CSS transforms
-            return null; // see conic-gradient implementation below
-          })}
-          
-          <div 
-            className="absolute inset-0"
-            style={{
-              background: `conic-gradient(
-                ${SEGMENTS[0].color} 0deg 45deg,
-                ${SEGMENTS[1].color} 45deg 90deg,
-                ${SEGMENTS[2].color} 90deg 135deg,
-                ${SEGMENTS[3].color} 135deg 180deg,
-                ${SEGMENTS[4].color} 180deg 225deg,
-                ${SEGMENTS[5].color} 225deg 270deg,
-                ${SEGMENTS[6].color} 270deg 315deg,
-                ${SEGMENTS[7].color} 315deg 360deg
-              )`
-            }}
-          />
+  const angle = 360 / SEGMENTS.length;
 
-          {/* Text Labels and separators */}
-          {SEGMENTS.map((segment, idx) => {
-            const angle = 360 / SEGMENTS.length;
-            const textRotation = idx * angle + (angle / 2);
-            
-            return (
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div className="relative" style={{ paddingTop: "18px" }}>
+        {/* Pointer */}
+        <svg
+          width="34"
+          height="40"
+          viewBox="0 0 34 40"
+          aria-hidden="true"
+          style={{ position: "absolute", left: "50%", top: 0, marginLeft: "-17px", zIndex: 30, filter: "drop-shadow(0 3px 4px rgba(14,63,24,.35))" }}
+        >
+          <path d="M17 39L2 8a15 15 0 0 1 30 0z" fill="#C8372D" stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+        </svg>
+
+        <div
+          className="relative h-[300px] w-[300px] md:h-[420px] md:w-[420px]"
+          style={{ borderRadius: "50%", padding: "10px", background: "#0E3F18", boxShadow: "0 24px 48px -24px rgba(14,63,24,.6)" }}
+        >
+          <motion.div
+            className="relative h-full w-full overflow-hidden"
+            style={{ borderRadius: "50%", border: "3px solid #FFCC00" }}
+            animate={{ rotate: rotation }}
+            transition={{ duration: 5, ease: [0.15, 0.85, 0.35, 1] }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: `conic-gradient(${SEGMENTS.map((s, i) => `${s.color} ${i * angle}deg ${(i + 1) * angle}deg`).join(", ")})`,
+              }}
+            />
+
+            {SEGMENTS.map((segment, idx) => (
               <React.Fragment key={`segment-${idx}`}>
-                {/* Separator line */}
-                <div 
-                  className="absolute top-0 left-1/2 w-[2px] h-1/2 bg-white/50 origin-bottom"
-                  style={{ transform: `rotate(${idx * angle}deg)` }}
-                />
-                
-                {/* Text Label */}
                 <div
-                  className="absolute top-0 left-1/2 w-12 h-1/2 -ml-6 origin-bottom flex items-start justify-center pt-8 md:pt-12 z-10 font-black text-sm md:text-xl"
-                  style={{ transform: `rotate(${textRotation}deg)`, color: segment.textColor }}
+                  className="absolute left-1/2 top-0 h-1/2 origin-bottom"
+                  style={{ width: "2px", marginLeft: "-1px", background: "rgba(255,255,255,.55)", transform: `rotate(${idx * angle}deg)` }}
+                />
+                <div
+                  className="absolute left-1/2 top-0 z-10 flex h-1/2 w-14 origin-bottom items-start justify-center pt-7 md:pt-11"
+                  style={{ marginLeft: "-28px", transform: `rotate(${idx * angle + angle / 2}deg)`, color: segment.textColor }}
                 >
-                  <div className="flex flex-col items-center">
-                    <span>{segment.coins}</span>
-                  </div>
+                  <span style={{ fontWeight: 800, fontStretch: "110%", fontSize: "clamp(15px, 2.4vw, 22px)" }}>{segment.coins}</span>
                 </div>
               </React.Fragment>
-            );
-          })}
-          
-          {/* Center Decor */}
-          <div className="absolute top-1/2 left-1/2 -ml-8 -mt-8 w-16 h-16 bg-white rounded-full z-20 shadow-[0px_4px_0px_0px_rgba(22,101,52,1)] flex items-center justify-center border-4 border-green-900">
-            <div className="w-8 h-8 bg-green-600 rounded-full" />
-          </div>
-        </motion.div>
+            ))}
+
+            {/* Hub */}
+            <div
+              className="absolute left-1/2 top-1/2 z-20 flex items-center justify-center"
+              style={{ width: "68px", height: "68px", margin: "-34px 0 0 -34px", borderRadius: "50%", background: "#fff", border: "4px solid #0E3F18" }}
+            >
+              <div style={{ width: "26px", height: "26px", borderRadius: "50%", background: "#FFCC00" }} />
+            </div>
+          </motion.div>
+        </div>
       </div>
 
       <button
+        type="button"
         onClick={handleSpin}
         disabled={disabled || isSpinning}
-        className="mt-12 px-12 py-4 bg-green-600 border-4 border-green-900 text-white text-xl font-black rounded-none shadow-[8px_8px_0px_0px_rgba(22,101,52,1)] hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_rgba(22,101,52,1)] active:translate-y-1 active:shadow-[4px_4px_0px_0px_rgba(22,101,52,1)] transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center gap-2 uppercase tracking-widest"
+        className="btn btn-g"
+        style={{ marginTop: "36px", height: "60px", padding: "0 44px", fontSize: "18px" }}
       >
-        {isSpinning ? <Loader2 className="w-6 h-6 animate-spin" /> : "SPIN NOW"}
+        {isSpinning ? "Spinning…" : "Spin now"}
       </button>
     </div>
   );

@@ -1,8 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { BadgeCheck, ShieldAlert, Eye, Download, X, User, Building2, CalendarDays, Tag } from "lucide-react";
+import { useEffect, useState } from "react";
 import type { CertificateRecord } from "@/lib/certificates";
 
 export default function CertificateResultCard({ certificate }: { certificate: CertificateRecord }) {
@@ -10,69 +8,68 @@ export default function CertificateResultCard({ certificate }: { certificate: Ce
   const isRevoked = certificate.status === "revoked";
   const isPdf = certificate.fileUrl?.toLowerCase().includes(".pdf");
 
+  useEffect(() => {
+    if (!previewOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPreviewOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [previewOpen]);
+
   return (
     <>
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="bg-white border border-gray-100 rounded-3xl shadow-sm overflow-hidden"
-      >
-        {/* Status banner */}
-        <div
-          className={`flex items-center gap-2 px-6 py-3 text-sm font-semibold ${
-            isRevoked ? "bg-red-50 text-red-700" : "bg-green-pale text-green-dark"
-          }`}
-        >
-          {isRevoked ? <ShieldAlert className="w-4 h-4" /> : <BadgeCheck className="w-4 h-4" />}
-          {isRevoked ? "This certificate has been revoked" : "Certificate verified — legitimately issued by Delito"}
+      <article style={{ marginTop: "36px", border: "1px solid #DCE9D5", borderRadius: "20px", overflow: "hidden", background: "#fff" }}>
+        <div className={`status ${isRevoked ? "bad" : "ok"}`} style={{ borderRadius: 0 }}>
+          {isRevoked ? (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v6M12 16.5v.5" />
+            </svg>
+          ) : (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8 12.5l2.7 2.7L16 9.8" />
+            </svg>
+          )}
+          {isRevoked ? "This certificate has been revoked" : "Verified: this certificate was issued by Delito"}
         </div>
 
-        <div className="p-6 md:p-8 space-y-5">
-          <div>
-            <p className="text-xs font-semibold tracking-widest text-text-muted uppercase mb-1">
-              {certificate.type}
-            </p>
-            <h3 className="text-xl md:text-2xl font-bold text-text-main">{certificate.recipientName}</h3>
-            {certificate.role && <p className="text-green-mid font-medium mt-0.5">{certificate.role}</p>}
-          </div>
+        <div style={{ padding: "28px 32px 32px" }}>
+          <p style={{ margin: 0, fontSize: "14px", color: "#4E5F50" }}>{certificate.type}</p>
+          <h2 style={{ margin: "6px 0 0", fontWeight: 800, fontStretch: "108%", fontSize: "32px", lineHeight: 1.15, letterSpacing: "-.01em" }}>
+            {certificate.recipientName}
+          </h2>
+          {certificate.role && <p style={{ margin: "6px 0 0", color: "#187427", fontWeight: 600, fontSize: "17px" }}>{certificate.role}</p>}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            <div className="flex items-center gap-2 text-text-muted">
-              <Building2 className="w-4 h-4 shrink-0" />
-              Issued by <span className="text-text-main font-medium">{certificate.issuedBy}</span>
+          <dl className="facts">
+            <div>
+              <dt>Issued by</dt>
+              <dd>{certificate.issuedBy}</dd>
             </div>
-            <div className="flex items-center gap-2 text-text-muted">
-              <CalendarDays className="w-4 h-4 shrink-0" />
-              Issue date <span className="text-text-main font-medium">{certificate.issueDate}</span>
+            <div>
+              <dt>Issue date</dt>
+              <dd>{certificate.issueDate}</dd>
             </div>
             {certificate.validUntil && (
-              <div className="flex items-center gap-2 text-text-muted">
-                <CalendarDays className="w-4 h-4 shrink-0" />
-                Valid until <span className="text-text-main font-medium">{certificate.validUntil}</span>
+              <div>
+                <dt>Valid until</dt>
+                <dd>{certificate.validUntil}</dd>
               </div>
             )}
-            <div className="flex items-center gap-2 text-text-muted">
-              <Tag className="w-4 h-4 shrink-0" />
-              Certificate ID <span className="text-text-main font-mono font-medium">{certificate.id}</span>
+            <div>
+              <dt>Certificate ID</dt>
+              <dd style={{ letterSpacing: ".02em" }}>{certificate.id}</dd>
             </div>
-          </div>
+          </dl>
 
           {certificate.description && (
-            <p className="text-sm text-text-muted leading-relaxed bg-green-pale/40 border border-green-light/50 rounded-2xl p-4">
+            <p style={{ margin: "24px 0 0", paddingTop: "20px", borderTop: "1px solid #DCE9D5", fontSize: "16px", lineHeight: 1.6, color: "#33463A" }}>
               {certificate.description}
             </p>
           )}
 
-          {/* Actions */}
-          <div className="flex flex-wrap gap-3 pt-2">
-            <button
-              onClick={() => setPreviewOpen(true)}
-              disabled={!certificate.fileUrl}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-green-dark text-white text-sm font-semibold hover:bg-green-mid transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              <Eye className="w-4 h-4" />
-              Preview
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", marginTop: "28px" }}>
+            <button type="button" className="btn btn-g" onClick={() => setPreviewOpen(true)} disabled={!certificate.fileUrl}>
+              Preview certificate
             </button>
             <a
               href={certificate.fileUrl || undefined}
@@ -80,71 +77,62 @@ export default function CertificateResultCard({ certificate }: { certificate: Ce
               target="_blank"
               rel="noopener noreferrer"
               aria-disabled={!certificate.fileUrl}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-green-dark text-green-dark text-sm font-semibold hover:bg-green-pale transition-colors ${
-                !certificate.fileUrl ? "opacity-40 pointer-events-none" : ""
-              }`}
+              className="btn btn-line"
             >
-              <Download className="w-4 h-4" />
               Download
             </a>
           </div>
         </div>
-      </motion.div>
+      </article>
 
-      {/* Preview modal */}
-      <AnimatePresence>
-        {previewOpen && certificate.fileUrl && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-black/70 flex items-center justify-center p-4"
-            onClick={() => setPreviewOpen(false)}
+      {previewOpen && certificate.fileUrl && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${certificate.recipientName} certificate preview`}
+          onClick={() => setPreviewOpen(false)}
+          style={{ position: "fixed", inset: 0, zIndex: 200, background: "rgba(8,20,10,.72)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{ position: "relative", width: "100%", maxWidth: "860px", height: "85vh", background: "#fff", borderRadius: "16px", overflow: "hidden" }}
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl overflow-hidden w-full max-w-3xl h-[85vh] relative shadow-2xl"
+            <button
+              type="button"
+              onClick={() => setPreviewOpen(false)}
+              aria-label="Close preview"
+              className="arrow"
+              style={{ position: "absolute", top: "12px", right: "12px", zIndex: 1, background: "#fff" }}
+              autoFocus
             >
-              <button
-                onClick={() => setPreviewOpen(false)}
-                className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center text-text-main hover:bg-gray-100"
-                aria-label="Close preview"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              {isPdf ? (
-                <iframe src={certificate.fileUrl} title="Certificate preview" className="w-full h-full" />
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={certificate.fileUrl}
-                  alt={`${certificate.recipientName} certificate`}
-                  className="w-full h-full object-contain bg-gray-50"
-                />
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+            {isPdf ? (
+              <iframe src={certificate.fileUrl} title="Certificate preview" style={{ width: "100%", height: "100%", border: 0 }} />
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={certificate.fileUrl}
+                alt={`${certificate.recipientName} certificate`}
+                style={{ width: "100%", height: "100%", objectFit: "contain", background: "#F6F8F5" }}
+              />
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }
 
 export function CertificateNotFound() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="bg-red-50 border border-red-100 rounded-3xl p-8 text-center"
-    >
-      <User className="w-10 h-10 text-red-400 mx-auto mb-3" />
-      <h3 className="text-lg font-bold text-red-700 mb-1">No certificate found</h3>
-      <p className="text-sm text-red-600/80">
-        We couldn&apos;t find a certificate with that ID. Double-check the code printed on the certificate and try again.
+    <div style={{ marginTop: "36px", padding: "28px 32px", borderRadius: "20px", background: "#FBEAE8", border: "1px solid #F2CFCB" }}>
+      <h2 style={{ margin: 0, fontSize: "22px", fontWeight: 700, color: "#A12A22" }}>No certificate found</h2>
+      <p style={{ margin: "8px 0 0", fontSize: "16px", lineHeight: 1.55, color: "#7A2A23" }}>
+        No certificate matches that ID. Check the code printed on the certificate and try again.
       </p>
-    </motion.div>
+    </div>
   );
 }

@@ -1,393 +1,189 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { Leaf, ShieldCheck, Heart, Utensils, Truck, Recycle } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { BUSINESS_ADDRESS, PHONE_DISPLAY, PHONE_TEL, PLAY_STORE_URL, SUPPORT_EMAIL, WHATSAPP_URL } from "@/lib/site";
 
 const values = [
   {
-    icon: Heart,
-    title: "Passion for Food",
-    desc: "Every meal we deliver is crafted with love and care, bringing the authentic taste of home-cooked food right to your doorstep.",
-    color: "bg-red-50",
-    iconColor: "text-red-500",
+    title: "Passion for food",
+    desc: "Every meal we deliver is made with care, bringing the taste of home-cooked food to your doorstep.",
   },
   {
-    icon: Leaf,
-    title: "Eco-Friendly Packaging",
-    desc: "We use 100% biodegradable and sustainable packaging materials. We plant a tree with every order — good food, better planet.",
-    color: "bg-green-pale",
-    iconColor: "text-green-mid",
+    title: "Eco-friendly packaging",
+    desc: "We use biodegradable and sustainable packaging. We plant a tree with every order: good food, better planet.",
   },
   {
-    icon: ShieldCheck,
-    title: "Hygiene First",
-    desc: "From kitchen to doorstep, we follow the strictest hygiene standards. Every partner restaurant is regularly audited for quality.",
-    color: "bg-blue-50",
-    iconColor: "text-blue-500",
+    title: "Hygiene first",
+    desc: "From kitchen to doorstep we follow strict hygiene standards, and every partner restaurant is checked for quality.",
   },
   {
-    icon: Utensils,
-    title: "Curated Menus",
-    desc: "We partner with the best local vendors and restaurants to bring you a handpicked selection of the finest dishes in town.",
-    color: "bg-yellow-light",
-    iconColor: "text-yellow-dark",
+    title: "Curated menus",
+    desc: "We partner with the best local vendors and restaurants to bring you a handpicked selection of dishes in town.",
   },
   {
-    icon: Truck,
-    title: "Swift Delivery",
-    desc: "Our optimized delivery network ensures your food arrives fresh, hot, and on time — every single time.",
-    color: "bg-purple-50",
-    iconColor: "text-purple-500",
+    title: "Swift delivery",
+    desc: "Our delivery network gets your food to you fresh, hot and on time.",
   },
   {
-    icon: Recycle,
-    title: "Sustainability Driven",
-    desc: "We're committed to reducing our carbon footprint by partnering with eco-conscious vendors and using green logistics.",
-    color: "bg-emerald-50",
-    iconColor: "text-emerald-500",
+    title: "Sustainability driven",
+    desc: "We work with eco-conscious vendors and greener logistics to keep our carbon footprint small.",
   },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1 },
-  },
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
 export default function AboutPage() {
   return (
-    <main className="flex-1">
+    <>
       <Navbar />
+      <main className="flex-1">
+        <section className="wrap page-head">
+          <div className="page-split">
+            <div>
+              <h1 className="h1">Serving happiness, one meal at a time</h1>
+              <p className="lead">
+                We believe great food brings people together. Delito is on a mission to deliver joy one meal at a time,
+                sustainably and hygienically.
+              </p>
+              <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "32px", flexWrap: "wrap" }}>
+                <a className="badge" href={PLAY_STORE_URL} aria-label="Get Delito on Google Play">
+                  <Image src="/images/makeover/google-play-badge.png" alt="" width={180} height={53} preload />
+                </a>
+                <a className="btn btn-line" href={WHATSAPP_URL}>
+                  Message us on WhatsApp
+                </a>
+              </div>
+            </div>
+            <div className="page-art ab-hero">
+              <Image
+                src="/images/makeover/partner-store.webp"
+                alt="A Delito partner food shop"
+                width={400}
+                height={384}
+                className="cut ab-store"
+                preload
+              />
+              <Image
+                src="/images/makeover/delivery-rider.webp"
+                alt="Delito delivery rider on a scooter"
+                width={250}
+                height={293}
+                className="cut ab-rider"
+                preload
+              />
+              <p className="note ab-note1">
+                Apni pasand ki dukaan,
+                <br />
+                ab app pe.
+              </p>
+            </div>
+          </div>
+        </section>
 
-      {/* Hero Section */}
-      <section className="relative hero-gradient hero-pattern overflow-hidden">
-        {/* Decorative glows */}
-        <div className="absolute top-10 right-1/4 w-96 h-96 bg-yellow/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-72 h-72 bg-yellow/8 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 md:py-36 text-center relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full mb-6"
-          >
-            <span className="text-xs sm:text-sm font-semibold tracking-widest text-yellow uppercase">
-              Our Story
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight max-w-4xl mx-auto"
-          >
-            Serving Happiness,{" "}
-            <span className="text-yellow">One Meal</span> at a Time
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-6 text-base sm:text-lg text-white/70 max-w-2xl mx-auto leading-relaxed"
-          >
-            We believe great food has the power to bring people together. At Delito,
-            we&apos;re on a mission to deliver joy, one delicious meal at a time — sustainably and hygienically.
-          </motion.p>
-
-          {/* Delito Logo */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.45, type: "spring" }}
-            className="mt-8"
-          >
-            <Image
-              src="/images/delito.png"
-              alt="Delito Logo"
-              width={100}
-              height={100}
-              className="w-20 h-20 sm:w-24 sm:h-24 object-contain mx-auto drop-shadow-lg"
-            />
-          </motion.div>
-        </div>
-
-        {/* Bottom wave */}
-        <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-none z-[5]">
-          <svg
-            viewBox="0 0 1200 120"
-            preserveAspectRatio="none"
-            className="relative block w-full h-[60px] md:h-[80px]"
-          >
-            <path
-              d="M0,40 C200,100 400,0 600,50 C800,100 1000,10 1200,60 L1200,120 L0,120 Z"
-              className="fill-background"
-            />
-          </svg>
-        </div>
-      </section>
-
-      {/* About Story Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7 }}
-              className="space-y-6"
-            >
-              <span className="text-xs font-bold tracking-widest text-yellow-dark uppercase">
-                Who We Are
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-text-main leading-tight">
-                Born From a Love for{" "}
-                <span className="text-green-mid">Authentic Food</span>
-              </h2>
-              <div className="space-y-4 text-sm sm:text-base text-text-muted leading-relaxed">
+        <section className="wrap sec" style={{ paddingTop: "24px" }}>
+          <div className="split">
+            <div className="page-art ab-story">
+              <Image
+                src="/images/makeover/biryani.webp"
+                alt="A plate of biryani with raita"
+                width={360}
+                height={346}
+                className="cut ab-biryani"
+              />
+              <Image
+                src="/images/makeover/momos-noodles.webp"
+                alt="Momos and noodles with a dipping sauce"
+                width={260}
+                height={261}
+                className="cut ab-momos"
+              />
+              <div className="note ab-note2">
+                Packed in biodegradable boxes
+                <svg width="60" height="46" viewBox="0 0 60 46" fill="none" stroke="#187427" strokeWidth="2" strokeLinecap="round" style={{ display: "block", margin: "6px 0 0 10px" }} aria-hidden="true">
+                  <path d="M50 4C38 20 24 30 8 36" />
+                  <path d="M16 28L8 36l11 2" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h2 className="h2">Born from a love for authentic food</h2>
+              <div className="prose" style={{ marginTop: "24px", maxWidth: "560px" }}>
                 <p>
-                  Delito was born out of a deep passion for serving delicious, authentic food
-                  to people who deserve nothing but the best. We saw the gap between amazing
-                  local food vendors and the people craving their signature dishes — and we
+                  Delito started from a simple wish: to serve delicious, authentic food to people who deserve the best. We
+                  saw the gap between great local food vendors and the people craving their signature dishes, and we
                   decided to bridge it.
                 </p>
                 <p>
-                  What sets us apart is our unwavering commitment to doing things the right way.
-                  Every meal delivered through Delito comes in <strong className="text-text-main">eco-friendly, biodegradable packaging</strong>.
-                  We follow strict hygiene protocols across our entire supply chain —
-                  from kitchen preparation to the final doorstep delivery.
+                  What sets us apart is doing things the right way. We follow strict hygiene practices across the whole
+                  chain, from the kitchen to your door.
                 </p>
                 <p>
-                  We&apos;re not just a food delivery platform — we&apos;re a movement. A movement
-                  towards healthier eating, greener choices, and bringing communities together
-                  over shared love for great food. 🌱
+                  We are more than a delivery app. We want healthier eating, greener choices and neighbourhoods that come
+                  together over a shared love for good food.
                 </p>
               </div>
-            </motion.div>
-
-            {/* Right - Image Card */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-xl">
-                <Image
-                  src="/images/hero-pizza.png"
-                  alt="Delito authentic food"
-                  width={600}
-                  height={500}
-                  className="w-full h-[300px] sm:h-[400px] object-cover scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-green-dark/40 to-transparent" />
-              </div>
-              {/* Floating eco card */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5, duration: 0.5 }}
-                className="absolute -bottom-6 -left-4 sm:left-4 bg-white rounded-2xl shadow-xl p-4 max-w-[220px] animate-float-slow"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-green-pale rounded-xl flex items-center justify-center shrink-0">
-                    <Leaf className="w-5 h-5 text-green-mid" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-text-main">Eco-Friendly</p>
-                    <p className="text-[10px] text-text-muted">Biodegradable packaging</p>
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Values Grid */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12 md:mb-16"
-          >
-            <span className="text-xs font-bold tracking-widest text-yellow-dark uppercase">
-              What We Stand For
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold text-text-main leading-tight">
-              Our Core Values
-            </h2>
-            <p className="mt-4 text-sm sm:text-base text-text-muted max-w-2xl mx-auto leading-relaxed">
-              Everything we do at Delito is guided by these principles — ensuring
-              every meal is a delightful experience for you and the planet.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
-          >
-            {values.map((value) => (
-              <motion.div
-                key={value.title}
-                variants={cardVariants}
-                className="group bg-white rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer border border-gray-50 hover:border-green-light"
-              >
-                <div
-                  className={`w-14 h-14 ${value.color} rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}
-                >
-                  <value.icon className={`w-6 h-6 ${value.iconColor}`} />
-                </div>
-                <h3 className="text-lg font-bold text-text-main mb-3">
-                  {value.title}
-                </h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  {value.desc}
-                </p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Mission Statement */}
-      <section className="py-16 md:py-24 hero-gradient hero-pattern relative overflow-hidden">
-        <div className="absolute top-10 right-1/4 w-96 h-96 bg-yellow/5 rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <Image
-              src="/images/delito.png"
-              alt="Delito Logo"
-              width={64}
-              height={64}
-              className="w-14 h-14 sm:w-16 sm:h-16 object-contain mx-auto mb-6"
-            />
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white leading-tight">
-              &ldquo;Our mission is simple — serve food that makes people smile,
-              in a way that makes the{" "}
-              <span className="text-yellow">planet smile too.</span>&rdquo;
-            </h2>
-            <div className="mt-8 flex items-center justify-center gap-3">
-              <div className="w-12 h-0.5 bg-yellow/40 rounded-full" />
-              <span className="text-sm text-white/60 font-medium">
-                Team Delito
-              </span>
-              <div className="w-12 h-0.5 bg-yellow/40 rounded-full" />
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-12"
-          >
-            <span className="text-xs font-bold tracking-widest text-yellow-dark uppercase">
-              Get In Touch
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-text-main leading-tight">
-              We&apos;d Love to Hear From You
-            </h2>
-          </motion.div>
-
-          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-            {/* Address Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="bg-white rounded-2xl p-6 shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300"
-            >
-              <div className="w-12 h-12 bg-green-pale rounded-xl flex items-center justify-center mb-4">
-                <svg
-                  className="w-5 h-5 text-green-mid"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-              </div>
-              <h3 className="text-base font-bold text-text-main mb-2">Our Address</h3>
-              <p className="text-sm text-text-muted leading-relaxed">
-                0, Verma Colony, Gali No. 1,<br />
-                Hathras, Uttar Pradesh 204101
-              </p>
-            </motion.div>
-
-            {/* Email Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="bg-white rounded-2xl p-6 shadow-sm border border-gray-50 hover:shadow-md transition-shadow duration-300"
-            >
-              <div className="w-12 h-12 bg-yellow-light rounded-xl flex items-center justify-center mb-4">
-                <svg
-                  className="w-5 h-5 text-yellow-dark"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </div>
-              <h3 className="text-base font-bold text-text-main mb-2">Email Us</h3>
-              <a
-                href="mailto:Delitosupportt@gmail.com"
-                className="text-sm text-green-mid hover:text-green-dark transition-colors font-medium"
-              >
-                Delitosupportt@gmail.com
-              </a>
-            </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
 
+        <section className="wrap sec" style={{ paddingTop: "24px" }}>
+          <h2 className="h2">What we stand for</h2>
+          <p className="lead" style={{ marginTop: "16px", maxWidth: "620px" }}>
+            These principles guide everything we do, so every meal is a good experience for you and for the planet.
+          </p>
+          <div className="rules" style={{ marginTop: "40px" }}>
+            {values.map((v) => (
+              <div className="rule" key={v.title}>
+                <h3>{v.title}</h3>
+                <p>{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="wrap sec" style={{ paddingTop: "8px" }}>
+          <div className="band band-mascot">
+            <div>
+              <p className="note band-kicker">
+                Team Delito
+              </p>
+              <blockquote className="band-quote">
+                <p>
+                  Our mission is simple: serve food that makes people smile, in a way that makes the planet smile too.
+                </p>
+              </blockquote>
+            </div>
+            <Image
+              src="/images/makeover/delito-rider-mascot.webp"
+              alt=""
+              width={190}
+              height={295}
+              className="cut support-mascot"
+            />
+          </div>
+        </section>
+
+        <section className="wrap sec" style={{ paddingTop: "24px" }}>
+          <h2 className="h2">We would love to hear from you</h2>
+          <div className="contact-grid" style={{ marginTop: "36px" }}>
+            <div className="rule">
+              <h3>Visit us</h3>
+              <p>{BUSINESS_ADDRESS}</p>
+            </div>
+            <div className="rule">
+              <h3>Write to us</h3>
+              <p>
+                <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+              </p>
+            </div>
+            <div className="rule">
+              <h3>Call or WhatsApp</h3>
+              <p>
+                <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>, every day from 9 AM to 10 PM
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
-import { getApp } from 'firebase/app';
-import { getFunctions, httpsCallable } from 'firebase/functions';
-import { Wallet, Clock, ChevronDown } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { getApp } from "firebase/app";
+import { getFunctions, httpsCallable } from "firebase/functions";
 
 interface WalletInfoProps {
   referralCode: string;
@@ -15,6 +14,12 @@ interface Transaction {
   coins: number;
   expiresAt: string;
   type: string;
+}
+
+interface WalletResponse {
+  success: boolean;
+  totalCoins: number;
+  transactions: Transaction[];
 }
 
 export default function WalletInfo({ referralCode, refreshTrigger }: WalletInfoProps) {
@@ -29,9 +34,9 @@ export default function WalletInfo({ referralCode, refreshTrigger }: WalletInfoP
     async function fetchWallet() {
       try {
         const functions = getFunctions(getApp());
-        const getWalletInfo = httpsCallable(functions, 'getWalletInfoByReferral');
-        const result: any = await getWalletInfo({ referralCode });
-        
+        const getWalletInfo = httpsCallable<{ referralCode: string }, WalletResponse>(functions, "getWalletInfoByReferral");
+        const result = await getWalletInfo({ referralCode });
+
         if (result.data.success) {
           setTotalCoins(result.data.totalCoins);
           setTransactions(result.data.transactions);
@@ -47,50 +52,51 @@ export default function WalletInfo({ referralCode, refreshTrigger }: WalletInfoP
   }, [referralCode, refreshTrigger]);
 
   if (loading) {
-    return (
-      <div className="absolute top-4 right-4 animate-pulse bg-green-100 w-32 h-12 border-2 border-green-800"></div>
-    );
+    return <div className="animate-pulse" style={{ width: "140px", height: "48px", borderRadius: "999px", background: "#EEF5EA" }} />;
   }
 
   const hasExpiring = transactions.length > 0;
 
   return (
-    <div className="absolute top-4 right-4 z-50">
-      <div className="relative">
-        <button 
-          onClick={() => setIsOpen(!isOpen)}
-          className="bg-white border-4 border-green-800 shadow-[4px_4px_0px_0px_rgba(22,101,52,1)] px-4 py-2 flex items-center gap-3 hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(22,101,52,1)] active:translate-y-0 active:shadow-none transition-all"
-        >
-          <Wallet className="w-5 h-5 text-green-700" />
-          <div className="flex flex-col items-start">
-            <span className="text-xs font-bold text-green-700 uppercase tracking-widest leading-none">Wallet</span>
-            <span className="text-lg font-black text-green-900 leading-none">{totalCoins} <span className="text-sm">COINS</span></span>
-          </div>
-          {hasExpiring && <ChevronDown className={`w-4 h-4 text-green-900 transition-transform ${isOpen ? 'rotate-180' : ''}`} />}
-        </button>
-
-        {isOpen && hasExpiring && (
-          <div className="absolute top-full right-0 mt-4 w-64 bg-white border-4 border-green-800 shadow-[8px_8px_0px_0px_rgba(22,101,52,1)] p-4 flex flex-col gap-3">
-            <h4 className="text-sm font-black text-green-900 uppercase tracking-widest border-b-2 border-green-800 pb-2 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-green-700" />
-              Expiring Soon
-            </h4>
-            
-            <div className="max-h-48 overflow-y-auto flex flex-col gap-2">
-              {transactions.slice(0, 5).map((tx) => {
-                const expiresDate = new Date(tx.expiresAt);
-                const daysLeft = Math.ceil((expiresDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
-                return (
-                  <div key={tx.id} className="bg-green-50 border-2 border-green-800 p-2 flex justify-between items-center">
-                    <span className="font-black text-green-700">{tx.coins} COINS</span>
-                    <span className="text-xs font-bold text-green-900 uppercase">in {daysLeft} day{daysLeft !== 1 ? 's' : ''}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+    <div style={{ position: "relative" }}>
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={hasExpiring ? isOpen : undefined}
+        style={{ display: "flex", alignItems: "center", gap: "10px", height: "48px", padding: "0 18px 0 8px", borderRadius: "999px", background: "#EEF5EA", border: "1px solid #DCE9D5", cursor: hasExpiring ? "pointer" : "default" }}
+      >
+        <span aria-hidden="true" style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#FFCC00", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, color: "#0E3F18", fontSize: "15px" }}>
+          D
+        </span>
+        <span style={{ fontWeight: 700, fontSize: "16px" }}>
+          {totalCoins} <span style={{ fontWeight: 500, color: "#4E5F50" }}>coins</span>
+        </span>
+        {hasExpiring && (
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: isOpen ? "rotate(180deg)" : undefined }}>
+            <path d="M6 9l6 6 6-6" />
+          </svg>
         )}
-      </div>
+      </button>
+
+      {isOpen && hasExpiring && (
+        <div style={{ position: "absolute", top: "calc(100% + 10px)", right: 0, zIndex: 50, width: "260px", background: "#fff", border: "1px solid #DCE9D5", borderRadius: "16px", padding: "16px", boxShadow: "0 18px 36px -18px rgba(14,63,24,.35)" }}>
+          <p style={{ margin: "0 0 10px", fontSize: "14px", fontWeight: 600, color: "#4E5F50" }}>Expiring soon</p>
+          <ul data-lenis-prevent style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "6px", maxHeight: "192px", overflowY: "auto" }}>
+            {transactions.slice(0, 5).map((tx) => {
+              const expiresDate = new Date(tx.expiresAt);
+              const daysLeft = Math.ceil((expiresDate.getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24));
+              return (
+                <li key={tx.id} style={{ display: "flex", justifyContent: "space-between", padding: "8px 12px", borderRadius: "10px", background: "#EEF5EA", fontSize: "15px" }}>
+                  <span style={{ fontWeight: 700 }}>{tx.coins} coins</span>
+                  <span style={{ color: "#4E5F50" }}>
+                    in {daysLeft} day{daysLeft !== 1 ? "s" : ""}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

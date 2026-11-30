@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Image from "next/image";
-import { HelpCircle, ChevronDown } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "FAQ — Frequently Asked Questions | Delito",
+  title: "FAQ: Frequently Asked Questions",
   description:
     "Find answers to common questions about ordering, delivery, payments, refunds, vendor onboarding, and delivery partner operations on Delito.",
 };
@@ -225,81 +223,95 @@ const faqCategories = [
   },
 ];
 
+const SLUGS: Record<string, string> = {
+  "Vendor / Restaurant Partners": "restaurant-partners",
+  "Delivery Partners": "delivery-partners",
+};
+const slug = (name: string) =>
+  SLUGS[name] ?? name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+const GROUPS: { label: string; audience: string }[] = [
+  { label: "For customers", audience: "Customers" },
+  { label: "For restaurant partners", audience: "Vendors" },
+  { label: "For delivery partners", audience: "Delivery Partners" },
+];
+
+function Plus() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#187427" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <path className="v" d="M12 5v14" />
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
 export default function FAQPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[#f8fdf8]">
-        {/* Hero */}
-        <section className="bg-green-dark text-white py-16 md:py-20">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-2 text-sm mb-6">
-              <HelpCircle className="w-4 h-4 text-yellow" />
-              <span>Help Center</span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold mb-4">
-              Frequently Asked{" "}
-              <span className="text-yellow">Questions</span>
-            </h1>
-            <p className="text-white/70 text-base md:text-lg max-w-2xl mx-auto">
-              Got questions? We&apos;ve got answers. Browse by category below or reach out to our support team.
-            </p>
-            <p className="text-white/50 text-xs mt-3">Effective Date: April 26, 2026 · Applies to: Customers, Vendors &amp; Delivery Partners</p>
-          </div>
+      <main className="flex-1">
+        <section className="wrap page-head">
+          <h1 className="h1">Frequently asked questions</h1>
+          <p className="lead">
+            Answers for customers, restaurant partners and delivery partners. Pick a topic on the left, or contact our
+            support team below.
+          </p>
+          <p className="page-meta">Effective 26 April 2026. Applies to customers, vendors and delivery partners.</p>
         </section>
 
-        {/* FAQ Content */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
-          {faqCategories.map((cat) => (
-            <div key={cat.category}>
-              <div className="flex items-center gap-3 mb-2">
-                <div className="relative w-9 h-9 rounded-xl overflow-hidden shrink-0 shadow-sm border border-gray-100">
-                  <Image src={cat.appIcon} alt={cat.category} fill className="object-contain p-0.5" />
+        <div className="wrap doc">
+          <nav className="doc-nav" aria-label="FAQ topics">
+            {GROUPS.map((g) => (
+              <div key={g.label} style={{ display: "contents" }}>
+                <p className="group">{g.label}</p>
+                {faqCategories
+                  .filter((c) => c.audience === g.audience)
+                  .map((c) => (
+                    <a key={c.category} href={`#${slug(c.category)}`}>
+                      {c.audience === "Customers" ? c.category : c.category.replace("Vendor / ", "")}
+                    </a>
+                  ))}
+              </div>
+            ))}
+          </nav>
+
+          <div className="doc-body">
+            {faqCategories.map((cat) => (
+              <section key={cat.category} id={slug(cat.category)} className="doc-sec">
+                <h2>{cat.category}</h2>
+                <p className="doc-for">For {cat.audience.toLowerCase()}</p>
+                <div className="qa-list">
+                  {cat.questions.map((item) => (
+                    <details key={item.q} className="qa">
+                      <summary className="qa-q">
+                        {item.q}
+                        <Plus />
+                      </summary>
+                      <p className="qa-a">{item.a}</p>
+                    </details>
+                  ))}
                 </div>
-                <h2 className="text-xl font-bold text-gray-900">{cat.category}</h2>
+              </section>
+            ))}
+
+            <div className="band">
+              <div>
+                <h2>Still have questions?</h2>
+                <p>Our support team is available Monday to Sunday, 8:00 AM to 11:00 PM IST.</p>
+                <p style={{ marginTop: "6px", fontSize: "15px" }}>
+                  Vendors: vendors@delito.com. Delivery partners: riders@delito.com
+                </p>
               </div>
-              <p className="text-xs text-gray-400 mb-4 ml-9">For: {cat.audience}</p>
-              <div className="space-y-3">
-                {cat.questions.map((item, idx) => (
-                  <details
-                    key={idx}
-                    className="group bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
-                  >
-                    <summary className="flex items-center justify-between gap-4 px-6 py-4 cursor-pointer list-none font-medium text-gray-800 hover:text-green-dark transition-colors">
-                      {item.q}
-                      <ChevronDown className="w-4 h-4 shrink-0 text-gray-400 group-open:rotate-180 transition-transform" />
-                    </summary>
-                    <div className="px-6 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-50 pt-3">
-                      {item.a}
-                    </div>
-                  </details>
-                ))}
+              <div className="band-actions">
+                <a className="btn btn-w" href="mailto:support@delito.com">
+                  Contact support
+                </a>
               </div>
             </div>
-          ))}
-        </section>
-
-        {/* Contact CTA */}
-        <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="bg-green-dark rounded-3xl p-8 text-center text-white">
-            <h3 className="text-xl font-bold mb-2">Still have questions?</h3>
-            <p className="text-white/70 mb-2 text-sm">
-              Our support team is available Monday–Sunday, 8:00 AM – 11:00 PM IST.
-            </p>
-            <p className="text-white/50 text-xs mb-5">
-              Vendors: vendors@delito.com · Delivery Partners: riders@delito.com
-            </p>
-            <a
-              href="mailto:support@delito.com"
-              className="inline-block bg-yellow text-green-dark font-semibold px-6 py-3 rounded-full text-sm hover:opacity-90 transition-opacity"
-            >
-              Contact Support
-            </a>
           </div>
-        </section>
+        </div>
       </main>
       <Footer />
     </>
   );
 }
-

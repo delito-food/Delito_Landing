@@ -1,9 +1,7 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Shield, FileText, ArrowLeft, Calendar, Tag } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import type { AppLegalDocs, LegalDocument, LegalSection } from "@/lib/legalData";
@@ -15,211 +13,125 @@ interface LegalPageTemplateProps {
   docs: AppLegalDocs;
 }
 
-function SectionItem({ section }: { section: LegalSection }) {
-  const [open, setOpen] = useState(false);
-  const hasChildren =
-    (Array.isArray(section.content) && section.content.length > 0) ||
-    (typeof section.content === "string" && section.content.length > 0) ||
-    (section.subSections && section.subSections.length > 0);
+const anchor = (heading: string, i: number) =>
+  `s${i + 1}-` + heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
 
+/* A list whose first line ends with ":" is a lead-in sentence followed by points. */
+function Content({ content }: { content: string | string[] }) {
+  if (typeof content === "string") return content ? <p>{content}</p> : null;
+  if (content.length === 0) return null;
+  const [first, ...rest] = content;
+  const lead = first.trim().endsWith(":");
   return (
-    <div className="border border-gray-100 rounded-2xl overflow-hidden mb-3">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between px-5 py-4 bg-white hover:bg-green-pale/60 transition-colors text-left"
-      >
-        <span className="font-semibold text-text-main text-sm md:text-base pr-4">{section.heading}</span>
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} className="shrink-0">
-          <ChevronDown className="w-5 h-5 text-green-mid" />
-        </motion.span>
-      </button>
+    <>
+      {lead && <p>{first}</p>}
+      <ul>
+        {(lead ? rest : content).map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="content"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden"
-          >
-            <div className="px-5 py-4 bg-green-pale/30 border-t border-gray-100 space-y-4">
-              {typeof section.content === "string" && section.content && (
-                <p className="text-sm text-text-muted leading-relaxed">{section.content}</p>
-              )}
-              {Array.isArray(section.content) && section.content.length > 0 && (
-                <ul className="space-y-2">
-                  {section.content.map((item, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-text-muted leading-relaxed">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-mid shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {section.subSections?.map((sub, si) => (
-                <div key={si} className="mt-3">
-                  <h4 className="font-semibold text-sm text-green-dark mb-2">{sub.heading}</h4>
-                  {typeof sub.content === "string" ? (
-                    <p className="text-sm text-text-muted leading-relaxed">{sub.content}</p>
-                  ) : (
-                    <ul className="space-y-2">
-                      {(sub.content as string[]).map((item, i) => (
-                        <li key={i} className="flex gap-2 text-sm text-text-muted leading-relaxed">
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-mid/60 shrink-0" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+function Section({ section, id }: { section: LegalSection; id: string }) {
+  return (
+    <section id={id} className="doc-sec prose" style={{ marginBottom: "44px" }}>
+      <h2 style={{ fontSize: "24px" }}>{section.heading}</h2>
+      <Content content={section.content} />
+      {section.subSections?.map((sub, si) => (
+        <div key={si}>
+          <h4>{sub.heading}</h4>
+          <Content content={sub.content} />
+        </div>
+      ))}
+    </section>
   );
 }
 
 function DocView({ doc }: { doc: LegalDocument }) {
   return (
-    <div>
-      {/* Meta */}
-      <div className="flex flex-wrap gap-3 mb-6">
-        <span className="flex items-center gap-1.5 text-xs text-text-muted bg-white border border-gray-100 rounded-full px-3 py-1.5">
-          <Calendar className="w-3.5 h-3.5" />
-          Effective: {doc.effectiveDate}
-        </span>
-        <span className="flex items-center gap-1.5 text-xs text-text-muted bg-white border border-gray-100 rounded-full px-3 py-1.5">
-          <Tag className="w-3.5 h-3.5" />
-          Version {doc.version}
-        </span>
-      </div>
-
-      {/* Intro */}
-      <p className="text-sm md:text-base text-text-muted leading-relaxed mb-6 p-4 bg-green-pale rounded-2xl border border-green-light/50">
-        {doc.intro}
-      </p>
-
-      {/* Sections */}
-      <div>
-        {doc.sections.map((section, i) => (
-          <SectionItem key={i} section={section} />
+    <div className="doc" style={{ marginTop: "40px" }}>
+      <nav className="doc-nav" aria-label={`${doc.title} sections`}>
+        <p className="group">On this page</p>
+        {doc.sections.map((s, i) => (
+          <a key={i} href={`#${anchor(s.heading, i)}`}>
+            {s.heading}
+          </a>
         ))}
+      </nav>
+      <div className="doc-body">
+        <h2 className="doc-h2" style={{ fontSize: "34px" }}>
+          {doc.title}
+        </h2>
+        <p className="page-meta" style={{ margin: "-8px 0 24px" }}>
+          Effective {doc.effectiveDate}, version {doc.version}
+        </p>
+        <div className="panel" style={{ marginBottom: "44px" }}>
+          <p style={{ margin: 0, fontSize: "17px", lineHeight: 1.6, color: "#33463A" }}>{doc.intro}</p>
+        </div>
+        {doc.sections.map((section, i) => (
+          <Section key={i} section={section} id={anchor(section.heading, i)} />
+        ))}
+        <p style={{ margin: "8px 0 0", paddingTop: "24px", borderTop: "1px solid #DCE9D5", fontSize: "15px", color: "#4E5F50" }}>
+          For any questions about these policies, contact us at{" "}
+          <a href="mailto:grievance@delito.in" style={{ color: "#187427", fontWeight: 600 }}>
+            grievance@delito.in
+          </a>{" "}
+          or{" "}
+          <a href="mailto:Delitosupportt@gmail.com" style={{ color: "#187427", fontWeight: 600 }}>
+            Delitosupportt@gmail.com
+          </a>
+          .
+        </p>
       </div>
     </div>
   );
 }
 
-function LegalPageContent({ appName, appIcon, appColor, docs }: LegalPageTemplateProps) {
+function LegalPageContent({ appName, appIcon, docs }: LegalPageTemplateProps) {
   const searchParams = useSearchParams();
-  const initialTab = searchParams.get("tab") === "terms" ? "terms" : "privacy";
-  const [activeTab, setActiveTab] = useState<"privacy" | "terms">(initialTab);
-
-  useEffect(() => {
-    const tab = searchParams.get("tab");
-    if (tab === "terms" || tab === "privacy") setActiveTab(tab);
-  }, [searchParams]);
+  const activeTab: "privacy" | "terms" = searchParams.get("tab") === "terms" ? "terms" : "privacy";
+  const doc = activeTab === "privacy" ? docs.privacyPolicy : docs.termsAndConditions;
 
   return (
-    <div className="min-h-screen bg-[#f8fdf8]">
-      {/* Header */}
-      <div className="bg-green-dark text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="wrap" style={{ paddingBottom: "88px" }}>
+      <div className="page-head" style={{ paddingBottom: 0 }}>
+        <Link href="/legal" className="back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>
+          All legal documents
+        </Link>
+        <div style={{ display: "flex", alignItems: "center", gap: "20px", marginTop: "28px" }}>
+          <div className="app-icon">
+            <Image src={appIcon} alt="" width={64} height={64} />
+          </div>
+          <div>
+            <h1 className="h1 legal-title">
+              {appName}
+            </h1>
+            <p style={{ margin: "6px 0 0", color: "#4E5F50", fontSize: "17px" }}>Privacy policy and terms</p>
+          </div>
+        </div>
+        <div className="tabs" role="tablist" aria-label="Document">
           <Link
-            href="/legal"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm mb-6"
+            href="?tab=privacy"
+            replace
+            scroll={false}
+            className="tab"
+            role="tab"
+            aria-selected={activeTab === "privacy"}
           >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Legal Hub
+            Privacy policy
           </Link>
-
-          <div className="flex items-center gap-4">
-            <div
-              className="w-14 h-14 rounded-2xl overflow-hidden shadow-lg shrink-0"
-              style={{ border: `2px solid ${appColor}44` }}
-            >
-              {appIcon.startsWith("/") ? (
-                <Image
-                  src={appIcon}
-                  alt={appName}
-                  width={56}
-                  height={56}
-                  className="w-full h-full object-contain"
-                />
-              ) : (
-                <div
-                  className="w-full h-full flex items-center justify-center text-3xl"
-                  style={{ backgroundColor: appColor + "22" }}
-                >
-                  {appIcon}
-                </div>
-              )}
-            </div>
-            <div>
-              <h1 className="text-2xl md:text-3xl font-bold">{appName}</h1>
-              <p className="text-white/60 text-sm mt-1">Legal Documentation</p>
-            </div>
-          </div>
-
-          {/* Tabs */}
-          <div className="flex gap-2 mt-8">
-            <button
-              onClick={() => setActiveTab("privacy")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
-                activeTab === "privacy"
-                  ? "bg-yellow text-green-dark shadow-md"
-                  : "bg-white/10 text-white/70 hover:bg-white/20"
-              }`}
-            >
-              <Shield className="w-4 h-4" />
-              Privacy Policy
-            </button>
-            <button
-              onClick={() => setActiveTab("terms")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
-                activeTab === "terms"
-                  ? "bg-yellow text-green-dark shadow-md"
-                  : "bg-white/10 text-white/70 hover:bg-white/20"
-              }`}
-            >
-              <FileText className="w-4 h-4" />
-              Terms & Conditions
-            </button>
-          </div>
+          <Link href="?tab=terms" replace scroll={false} className="tab" role="tab" aria-selected={activeTab === "terms"}>
+            Terms and conditions
+          </Link>
         </div>
       </div>
-
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-          >
-            <h2 className="text-xl md:text-2xl font-bold text-text-main mb-2">
-              {activeTab === "privacy" ? docs.privacyPolicy.title : docs.termsAndConditions.title}
-            </h2>
-            <DocView doc={activeTab === "privacy" ? docs.privacyPolicy : docs.termsAndConditions} />
-          </motion.div>
-        </AnimatePresence>
-
-        {/* Footer note */}
-        <div className="mt-10 p-5 bg-white border border-gray-100 rounded-2xl text-center text-xs text-text-muted">
-          For any questions about these policies, contact us at{" "}
-          <a href="mailto:grievance@delito.in" className="text-green-mid font-medium hover:underline">
-            grievance@delito.in
-          </a>{" "}
-          or{" "}
-          <a href="mailto:Delitosupportt@gmail.com" className="text-green-mid font-medium hover:underline">
-            Delitosupportt@gmail.com
-          </a>
-        </div>
+      <div role="tabpanel">
+        <DocView doc={doc} />
       </div>
     </div>
   );
@@ -227,7 +139,7 @@ function LegalPageContent({ appName, appIcon, appColor, docs }: LegalPageTemplat
 
 export default function LegalPageTemplate(props: LegalPageTemplateProps) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f8fdf8] flex items-center justify-center"><div className="w-8 h-8 border-4 border-green-mid border-t-transparent rounded-full animate-spin" /></div>}>
+    <Suspense fallback={<div className="wrap" style={{ minHeight: "60vh" }} />}>
       <LegalPageContent {...props} />
     </Suspense>
   );

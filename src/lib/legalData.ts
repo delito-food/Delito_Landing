@@ -109,13 +109,14 @@ export const customerDocs: AppLegalDocs = {
           },
           {
             heading: "4.3 With Service Providers",
-            content:
-              "We engage trusted third-party providers to run the Platform. Each receives only the data it needs, processes it only as instructed by Delito, and is bound by data protection terms:",
-              "Google Firebase (Google Cloud): account sign-in, data storage, push notifications, and crash reporting",
-              "Razorpay: payment processing. Your card, UPI, and bank details are entered with Razorpay and are never stored by Delito",
-              "MSG91: sending one-time passwords (OTPs) by SMS to verify your mobile number",
-              "Google Maps and Ola Maps: address search, maps, and live delivery tracking",
-              "Customer support and communication tools used to answer your queries",
+            content: [
+                "We engage trusted third-party providers to run the Platform. Each receives only the data it needs, processes it only as instructed by Delito, and is bound by data protection terms:",
+                "Google Firebase (Google Cloud): account sign-in, data storage, push notifications, and crash reporting",
+                "Razorpay: payment processing. Your card, UPI, and bank details are entered with Razorpay and are never stored by Delito",
+                "MSG91: sending one-time passwords (OTPs) by SMS to verify your mobile number",
+                "Google Maps and Ola Maps: address search, maps, and live delivery tracking",
+                "Customer support and communication tools used to answer your queries",
+            ],
           },
           {
             heading: "4.4 With Advertising and Analytics Partners",

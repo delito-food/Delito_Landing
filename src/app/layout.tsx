@@ -1,16 +1,23 @@
 
 import type { Metadata } from "next";
+import "@fontsource-variable/archivo/standard.css";
+import "@fontsource-variable/roboto/standard.css";
+import "@fontsource-variable/roboto/standard-italic.css";
+import "@fontsource/kalam/400.css";
+import "@fontsource/kalam/700.css";
+import "@fontsource/noto-serif/900.css";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.delitofoods.com"),
   title: {
-    default: "Delito Foods � Best Food Delivery in Hathras",
+    default: "Delito Foods: Best Food Delivery in Hathras",
     template: "%s | Delito Foods",
   },
   description:
-    "Delito Foods (delitofoods) brings you the best local flavors � from your favorite street vendors to top restaurants in Hathras. Order online now with Delito.",
+    "Delito Foods (delitofoods) brings you the best local flavors, from your favorite street vendors to top restaurants in Hathras. Order online now with Delito.",
   keywords: [
     "delito",
     "delitofoods",
@@ -25,9 +32,9 @@ export const metadata: Metadata = {
   creator: "Delito Foods",
   publisher: "Delito Foods",
   openGraph: {
-    title: "Delito Foods � Street ka Swaad. Restaurant ki Shaan.",
+    title: "Delito Foods: Street ka Swaad. Restaurant ki Shaan.",
     description:
-      "Start your day with perfect local flavors�from your favorite street vendors to top restaurants.",
+      "Start your day with perfect local flavors, from your favorite street vendors to top restaurants.",
     url: "https://www.delitofoods.com",
     siteName: "Delito Foods",
     images: [
@@ -35,7 +42,7 @@ export const metadata: Metadata = {
         url: "/images/delito.png",
         width: 800,
         height: 600,
-        alt: "Delito Foods - Hathras ka apna food delivery app",
+        alt: "Delito Foods logo",
       },
     ],
     locale: "en_IN",
@@ -43,9 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Delito Foods � Food Delivery App",
+    title: "Delito Foods: Food Delivery App",
     description:
-      "Start your day with perfect local flavors�from your favorite street vendors to top restaurants.",
+      "Start your day with perfect local flavors, from your favorite street vendors to top restaurants.",
     images: ["/images/delito.png"],
   },
   robots: {
@@ -95,7 +102,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col font-poppins">{children}</body>
+      <body className="dl min-h-full flex flex-col">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

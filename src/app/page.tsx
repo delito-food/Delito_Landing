@@ -1,22 +1,21 @@
-
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import TimeFoodCategories from "@/components/TimeFoodCategories";
-import FeaturedFoods from "@/components/FeaturedFoods";
-import PricingSection from "@/components/PricingSection";
-import PromotionsDelivery from "@/components/PromotionsDelivery";
-import PartnersBar from "@/components/PartnersBar";
-import DiscoverFlavors from "@/components/DiscoverFlavors";
-import CTASection from "@/components/CTASection";
-import DelitoApps from "@/components/DelitoApps";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
-import SectionImage from "@/components/SectionImage";
+import Hero from "@/components/delito/home/Hero";
+import PriceCompare from "@/components/delito/home/PriceCompare";
+import Features from "@/components/delito/home/Features";
+import HungerGame from "@/components/delito/home/HungerGame";
+import OrderCta from "@/components/delito/home/OrderCta";
+import HowItWorks from "@/components/delito/home/HowItWorks";
+import Reviews from "@/components/delito/home/Reviews";
+import Faq from "@/components/delito/home/Faq";
+import DownloadPanel from "@/components/delito/home/DownloadPanel";
 
 export const metadata: Metadata = {
   title: "Home",
-  description: "Welcome to Delito! Get the best street food and restaurant dishes delivered hot and fresh in Hathras. Order online now for fast delivery.",
+  description:
+    "Order from the restaurants you already love in Hathras with no delivery fee and no platform fee. Download the Delito app on Google Play.",
   alternates: {
     canonical: "/",
   },
@@ -24,21 +23,21 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="flex-1">
+    <>
       <Navbar />
-      <HeroSection />
-      <TimeFoodCategories />
-      <FeaturedFoods />
-      <DiscoverFlavors />
-      <PricingSection />
-      <PromotionsDelivery />
-      <PartnersBar />
-      <SectionImage />
-      <DelitoApps />
-      <CTASection />
+      <main id="top" className="flex-1">
+        <Hero />
+        <PriceCompare />
+        <Features />
+        <HungerGame />
+        <OrderCta />
+        <HowItWorks />
+        <Reviews />
+        <Faq />
+        <DownloadPanel />
+      </main>
       <Footer />
       <WhatsAppButton />
-    </main>
+    </>
   );
 }
-
