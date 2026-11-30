@@ -433,12 +433,21 @@ html.lenis.lenis-smooth {
 /* ---------- nav ---------- */
 .nav-logo{display:block;flex:none}
 .nav-links a[aria-current="page"]{color:#187427}
+/* The menu is a native popover: the button opens and closes it even before the page's scripts have loaded,
+   Escape closes it, and it sits above everything below the nav bar. */
 .menu-panel{display:none}
+.menu-ico-close{display:none}
 @media (max-width:860px){
-  .menu-panel{display:flex;flex-direction:column;padding:4px 0 20px;border-bottom:1px solid #DCE9D5}
-  .menu-panel a{padding:12px 0;font-size:18px;font-weight:600}
+  .site-head{position:sticky;top:0;z-index:200;background:#fff}
+  .menu-panel:popover-open{position:fixed;inset:80px 0 0 0;margin:0;width:auto;height:auto;max-width:none;max-height:none;display:flex;flex-direction:column;padding:16px 40px 40px;background:#fff;color:#0E3F18;border:0;border-top:1px solid #DCE9D5;overflow-y:auto;overscroll-behavior:contain}
+  .menu-panel::backdrop{background:transparent}
+  .menu-panel a{padding:12px 0;font-size:22px;font-weight:600}
   .menu-panel a[aria-current="page"]{color:#187427}
-  .menu-panel .btn{margin-top:12px;align-self:flex-start;padding:0 22px}
+  .menu-panel .btn{margin-top:20px;align-self:flex-start;padding:0 22px}
+  .site-head:has(.menu-panel:popover-open) .menu-ico-open{display:none}
+  .site-head:has(.menu-panel:popover-open) .menu-ico-close{display:block}
+  /* lock only the root scroller: also locking body would swap the scroller and jump the page to the top */
+  html:has(.menu-panel:popover-open){overflow:hidden}
 }
 
 /* ---------- faq (details/summary) ---------- */
@@ -747,16 +756,16 @@ details.qa[open] .qa-q .v{display:none}
   /* nav: a 48px bar that stays on top, frosted like Safari's toolbar; the menu opens as a full-height sheet */
   .site-head{position:sticky;top:0;z-index:200;isolation:isolate}
   .site-head::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.08)}
-  .site-head[data-open]::before{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .site-head{background:transparent}
+  .site-head:has(.menu-panel:popover-open)::before{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
   .nav{height:48px;gap:8px}
   .nav-logo img{width:30px;height:auto}
   .nav .nav-cta{display:inline-flex;margin-left:auto;height:30px;padding:0 14px;font-size:13px;font-weight:600;letter-spacing:-.01em}
   .menu-btn{width:44px;height:44px;margin-right:-11px;border:0;border-radius:0;background:transparent;color:#1d1d1f}
-  .menu-panel{position:fixed;left:0;right:0;top:48px;bottom:0;display:flex;flex-direction:column;padding:16px 24px 40px;background:#fff;border:0;overflow-y:auto;overscroll-behavior:contain}
+  .menu-panel:popover-open{inset:48px 0 0 0;padding:16px 24px 40px;border-top:0;color:#1d1d1f}
   .menu-panel a{padding:8px 0;font-size:28px;font-weight:600;line-height:1.14;letter-spacing:-.02em;color:#1d1d1f}
   .menu-panel a[aria-current="page"]{color:#187427}
   .menu-panel .btn{margin-top:32px;align-self:stretch;height:50px;font-size:17px;font-weight:600}
-  html.menu-open,html.menu-open body{overflow:hidden}
 
   /* hero: centred copy, then the whole phone centred in a grey tile */
   .hero{grid-template-columns:minmax(0,1fr);gap:44px;padding:40px 0 0;text-align:center}
@@ -941,7 +950,7 @@ details.qa[open] .qa-q .v{display:none}
   /* the one entrance on the page: the hero phone rises into place */
   .hero-phone{animation:heroRiseSm 1.1s cubic-bezier(.06,1,.2,1) .1s both;animation-timeline:auto}
   @keyframes heroRiseSm{from{opacity:0;translate:0 40px}}
-  .menu-panel{animation:sheetIn .25s ease-out both}
+  .menu-panel:popover-open{animation:sheetIn .25s ease-out both}
   .menu-panel a{animation:menuItem .5s cubic-bezier(.06,1,.2,1) both}
   .menu-panel a:nth-child(2){animation-delay:.03s}
   .menu-panel a:nth-child(3){animation-delay:.06s}

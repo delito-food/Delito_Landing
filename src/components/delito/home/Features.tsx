@@ -13,7 +13,7 @@ export default function Features() {
           <Phone screen="home" className="up" />
           <div className="ftext bottom">
             <h3 className="h3">Your local favourites, one tap away</h3>
-            <p className="body">Street stalls and restaurants you already know, at prices close to their counter.</p>
+            <p className="body">40+ street stalls and restaurants you already know, at prices close to their counter.</p>
           </div>
         </article>
         <article className="fcard">

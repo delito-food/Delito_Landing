@@ -34,7 +34,7 @@ export default function RestaurantMarquee() {
   return (
     <div className="mq-block">
       <p className="note mq-note" id="mq-note">
-        Aapke favourites, ab Delito pe.
+        40+ restaurants in Hathras. Aapke favourites, ab Delito pe.
       </p>
       <div className="mq" ref={ref} data-state={state} aria-labelledby="mq-note">
         <div className="mq-track">
