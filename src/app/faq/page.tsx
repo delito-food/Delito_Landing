@@ -3,9 +3,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "FAQ: Frequently Asked Questions",
+  title: "Delito FAQ: Ordering, Delivery and Refunds in Hathras",
   description:
-    "Find answers to common questions about ordering, delivery, payments, refunds, vendor onboarding, and delivery partner operations on Delito.",
+    "Answers to common questions about ordering food on Delito in Hathras: delivery, payments, refunds, restaurant onboarding and delivery partners.",
+  alternates: {
+    canonical: "/faq",
+  },
 };
 
 const faqCategories = [
@@ -17,7 +20,7 @@ const faqCategories = [
     questions: [
       {
         q: "How do I create an account on Delito?",
-        a: "Download the Delito app from the Google Play Store or Apple App Store. Open the app, tap 'Sign Up', and register using your mobile number or email address. Verify your number via OTP and complete your profile to start ordering.",
+        a: "Download the Delito app from the Google Play Store. Open the app, tap 'Sign Up', and register using your mobile number or email address. Verify your number via OTP and complete your profile to start ordering.",
       },
       {
         q: "Can I use Delito without creating an account?",
@@ -25,7 +28,7 @@ const faqCategories = [
       },
       {
         q: "I forgot my password. How do I reset it?",
-        a: "On the login screen, tap 'Forgot Password'. Enter your registered mobile number or email address, and you will receive an OTP or reset link. Follow the instructions to set a new password. For further assistance, contact support@delito.com.",
+        a: "On the login screen, tap 'Forgot Password'. Enter your registered mobile number or email address, and you will receive an OTP or reset link. Follow the instructions to set a new password. For further assistance, contact Delitosupportt@gmail.com.",
       },
       {
         q: "Can I have more than one Delito account?",
@@ -33,7 +36,7 @@ const faqCategories = [
       },
       {
         q: "How do I update my phone number or email address?",
-        a: "Go to the app's Profile section, tap 'Edit Profile', and update your contact details. A verification OTP will be sent to confirm the change. For changes that cannot be made through the app, contact support@delito.com.",
+        a: "Go to the app's Profile section, tap 'Edit Profile', and update your contact details. A verification OTP will be sent to confirm the change. For changes that cannot be made through the app, contact Delitosupportt@gmail.com.",
       },
     ],
   },
@@ -81,7 +84,7 @@ const faqCategories = [
       },
       {
         q: "My order is late. What should I do?",
-        a: "If your order is significantly delayed beyond the estimated time, please check the live tracking screen first. If the delivery partner appears stuck or the order has been delayed for over 30 minutes beyond the estimate, contact our support team through the app's Help section or at support@delito.com.",
+        a: "If your order is significantly delayed beyond the estimated time, please check the live tracking screen first. If the delivery partner appears stuck or the order has been delayed for over 30 minutes beyond the estimate, contact our support team through the app's Help section or at Delitosupportt@gmail.com.",
       },
       {
         q: "What if no one is available to receive my order?",
@@ -109,7 +112,7 @@ const faqCategories = [
       },
       {
         q: "I was charged but my order was not placed. What should I do?",
-        a: "This can occur due to a network interruption during payment. Please wait up to 10 minutes as some transactions take time to reflect. If the order does not appear in 'My Orders' and the amount has been deducted, contact support@delito.com with your payment reference number. A full refund will be processed within 3–5 business days.",
+        a: "This can occur due to a network interruption during payment. Please wait up to 10 minutes as some transactions take time to reflect. If the order does not appear in 'My Orders' and the amount has been deducted, contact Delitosupportt@gmail.com with your payment reference number. A full refund will be processed within 3–5 business days.",
       },
       {
         q: "How do I request a refund?",
@@ -149,7 +152,7 @@ const faqCategories = [
     questions: [
       {
         q: "How do I register my restaurant on Delito?",
-        a: "Visit vendor.delito.com or contact our Vendor Onboarding team at vendors@delito.com. You will need to provide your restaurant details, FSSAI license, GST registration number, bank account details, and identity proof. Our team will review your application and activate your account within 3–5 business days.",
+        a: "Call or WhatsApp us on +91 74175 48430, or email Delitosupportt@gmail.com with the subject 'Restaurant onboarding'. You will need to provide your restaurant details, FSSAI license, GST registration number, bank account details, and identity proof. Our team will review your application and activate your account within 3–5 business days.",
       },
       {
         q: "What documents are required for vendor onboarding?",
@@ -161,7 +164,7 @@ const faqCategories = [
       },
       {
         q: "How do I add or update menu items?",
-        a: "Log in to your Vendor Dashboard at vendor.delito.com, navigate to the 'Menu' section, and add, edit, or remove items as needed. Menu updates are reflected on the app within 30 to 60 minutes of saving.",
+        a: "Open the Delito Vendor app, navigate to the 'Menu' section, and add, edit, or remove items as needed. Menu updates are reflected on the app within 30 to 60 minutes of saving.",
       },
       {
         q: "How do I mark items as out of stock temporarily?",
@@ -169,7 +172,7 @@ const faqCategories = [
       },
       {
         q: "What should I do if I cannot fulfill an accepted order?",
-        a: "If you are unable to fulfill an accepted order, cancel it immediately through the Vendor Dashboard and provide a reason. Notify Delito support at vendors@delito.com. Repeated post-acceptance cancellations will be monitored and may attract penalties under Delito's Partner Policy.",
+        a: "If you are unable to fulfill an accepted order, cancel it immediately through the Vendor Dashboard and provide a reason. Notify Delito support at Delitosupportt@gmail.com. Repeated post-acceptance cancellations will be monitored and may attract penalties under Delito's Partner Policy.",
       },
       {
         q: "When and how will I receive my earnings?",
@@ -177,7 +180,7 @@ const faqCategories = [
       },
       {
         q: "A chargeback has been deducted from my settlement. How do I dispute it?",
-        a: "If you disagree with a chargeback deduction, raise a dispute ticket within 7 days of receiving your settlement statement by emailing vendors@delito.com with the order reference number and your explanation. Our team will review the matter and respond within 10 business days.",
+        a: "If you disagree with a chargeback deduction, raise a dispute ticket within 7 days of receiving your settlement statement by emailing Delitosupportt@gmail.com with the order reference number and your explanation. Our team will review the matter and respond within 10 business days.",
       },
     ],
   },
@@ -201,7 +204,7 @@ const faqCategories = [
       },
       {
         q: "A deduction was made from my earnings. Why?",
-        a: "Deductions may occur for unreturned COD amounts, penalties for verified misconduct, chargebacks for confirmed non-delivery, or equipment recovery charges. A detailed breakdown is provided in your settlement statement. If you believe a deduction is incorrect, contact riders@delito.com within 7 days.",
+        a: "Deductions may occur for unreturned COD amounts, penalties for verified misconduct, chargebacks for confirmed non-delivery, or equipment recovery charges. A detailed breakdown is provided in your settlement statement. If you believe a deduction is incorrect, contact Delitosupportt@gmail.com within 7 days.",
       },
       {
         q: "How do I handle Cash on Delivery (COD) orders?",
@@ -217,7 +220,7 @@ const faqCategories = [
       },
       {
         q: "My account has been suspended. What should I do?",
-        a: "If your account is suspended, you will receive a notification with the reason. Contact our Rider Support team at riders@delito.com with your registered mobile number and account details. Our team will review the matter and communicate the outcome within 5 business days.",
+        a: "If your account is suspended, you will receive a notification with the reason. Contact our Rider Support team at Delitosupportt@gmail.com with your registered mobile number and account details. Our team will review the matter and communicate the outcome within 5 business days.",
       },
     ],
   },
@@ -297,13 +300,13 @@ export default function FAQPage() {
             <div className="band">
               <div>
                 <h2>Still have questions?</h2>
-                <p>Our support team is available Monday to Sunday, 8:00 AM to 11:00 PM IST.</p>
+                <p>Our support team is available every day from 9 AM to 10 PM IST.</p>
                 <p style={{ marginTop: "6px", fontSize: "15px" }}>
-                  Vendors: vendors@delito.com. Delivery partners: riders@delito.com
+                  Restaurants and delivery partners can also call or WhatsApp +91 74175 48430.
                 </p>
               </div>
               <div className="band-actions">
-                <a className="btn btn-w" href="mailto:support@delito.com">
+                <a className="btn btn-w" href="mailto:Delitosupportt@gmail.com">
                   Contact support
                 </a>
               </div>

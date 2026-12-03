@@ -29,7 +29,7 @@ export default function HowItWorks() {
           <path className="road-base" d="M0,440 C25,439 95,435 150,432 C205,429 255,437 330,420 C405,403 510,328 600,330 C690,332 783,427 870,430 C957,433 1048,360 1120,350 C1192,340 1270,368 1300,372" />
           <path className="road-line" d="M0,440 C25,439 95,435 150,432 C205,429 255,437 330,420 C405,403 510,328 600,330 C690,332 783,427 870,430 C957,433 1048,360 1120,350 C1192,340 1270,368 1300,372" />
         </svg>
-        <Image src="/images/makeover/partner-store.webp" alt="" width={180} height={173} className="cut route-start" />
+        <Image src="/images/makeover/partner-store.webp" alt="A Delito partner food shop in Hathras" width={180} height={173} className="cut route-start" />
         <p className="note route-start-note">Dukaan se</p>
         <ol className="route-steps">
           <li className="rs up" style={{ "--x": "25.38%", "--y": "420px" } as CSSProperties}>
@@ -50,7 +50,7 @@ export default function HowItWorks() {
               </div>
               <div className="rw-cats" aria-hidden="true">
                 {CATS.map((c) => (
-                  <Image key={c} src={`/images/makeover/${c}.webp`} alt="" width={46} height={46} />
+                  <Image key={c} src={`/images/makeover/${c}.webp`} alt={c.replace(/-/g, " ")} width={46} height={46} />
                 ))}
               </div>
             </div>
@@ -111,7 +111,7 @@ export default function HowItWorks() {
           <span className="note">Aapke darwaze tak</span>
         </div>
         <div className="route-rider" aria-hidden="true">
-          <Image src="/images/makeover/rider-side.webp" alt="" width={150} height={108} />
+          <Image src="/images/makeover/rider-side.webp" alt="Delito rider on the way" width={150} height={108} />
         </div>
       </div>
       <div id="contact-us" className="support">
@@ -132,7 +132,7 @@ export default function HowItWorks() {
             <a className="btn btn-o" href="https://wa.me/917417548430">WhatsApp us</a>
           </div>
         </div>
-        <Image src="/images/makeover/delito-rider-mascot.webp" alt="" width={190} height={295} className="support-mascot" />
+        <Image src="/images/makeover/delito-rider-mascot.webp" alt="Delito support mascot" width={190} height={295} className="support-mascot" />
       </div>
     </section>
   );

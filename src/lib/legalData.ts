@@ -150,7 +150,7 @@ export const customerDocs: AppLegalDocs = {
           "Right to Access: Request a copy of your personal data we hold.",
           "Right to Correction: Update or correct inaccurate personal data through the app or by contacting support.",
           "Right to Erasure: Request deletion of your account and personal data (subject to legal retention requirements).",
-          "How to delete your account: email Delitosupportt@gmail.com or grievance@delito.in from your registered email address, or mention your registered mobile number, with the subject \"Delete my account\". We confirm the request within 7 days and then delete your data as described in Section 7 (Data Retention).",
+          "How to delete your account: email Delitosupportt@gmail.com or teams@delitofoods.com from your registered email address, or mention your registered mobile number, with the subject \"Delete my account\". We confirm the request within 7 days and then delete your data as described in Section 7 (Data Retention).",
           "Right to Withdraw Consent: Withdraw consent for marketing communications and personalized advertising at any time, including by resetting or deleting your device's advertising ID.",
           "Right to Grievance Redressal: Contact our Grievance Officer for any data-related concerns.",
           "Right to Nominate: Nominate another person to exercise your rights in case of incapacity.",
@@ -182,7 +182,7 @@ export const customerDocs: AppLegalDocs = {
         content: [
           "Grievance Officer: Deepanshu Verma",
           "Designation: Proprietor, Delito",
-          "Email: grievance@delito.in",
+          "Email: teams@delitofoods.com",
           "Support Email: Delitosupportt@gmail.com",
           "Hours: Monday to Saturday, 10:00 AM – 6:00 PM",
           "Address: Gali No-01 Verma Colony, Hathras, Uttar Pradesh – 204101, India",
@@ -317,7 +317,7 @@ export const customerDocs: AppLegalDocs = {
         heading: "10. Grievance Redressal",
         content: [
           "Grievance Officer: Deepanshu Verma, Proprietor",
-          "Email: grievance@delito.in | Support: Delitosupportt@gmail.com",
+          "Email: teams@delitofoods.com | Support: Delitosupportt@gmail.com",
           "Hours: Monday to Saturday, 10:00 AM – 6:00 PM",
           "Complaints acknowledged within 48 hours, resolved within 30 days.",
         ],
@@ -447,7 +447,7 @@ export const vendorDocs: AppLegalDocs = {
         heading: "9. Contact Us",
         content: [
           "Grievance Officer: Deepanshu Verma, Proprietor",
-          "Email: grievance@delito.in",
+          "Email: teams@delitofoods.com",
           "Support: Delitosupportt@gmail.com",
           "Hours: Monday to Saturday, 10:00 AM – 6:00 PM",
           "Address: Gali No-01 Verma Colony, Hathras, Uttar Pradesh – 204101, India",
@@ -692,7 +692,7 @@ export const deliveryDocs: AppLegalDocs = {
         heading: "7. Contact Us",
         content: [
           "Grievance Officer: Deepanshu Verma, Proprietor",
-          "Email: grievance@delito.in",
+          "Email: teams@delitofoods.com",
           "Support: Delitosupportt@gmail.com",
           "Hours: Monday to Saturday, 10:00 AM – 6:00 PM",
           "Address: Gali No-01 Verma Colony, Hathras, Uttar Pradesh – 204101, India",

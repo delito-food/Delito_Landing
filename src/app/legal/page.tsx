@@ -7,7 +7,10 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Legal: Privacy Policy & Terms",
   description:
-    "Read the Privacy Policy and Terms & Conditions for Delito Customer, Vendor, and Delivery Partner apps.",
+    "Privacy Policy and Terms & Conditions for the Delito customer, vendor and delivery partner apps. Delito is a sole proprietorship of Deepanshu Verma, Hathras.",
+  alternates: {
+    canonical: "/legal",
+  },
 };
 
 const apps = [
@@ -75,8 +78,8 @@ export default function LegalHubPage() {
               All Delito legal documents are effective from <strong>26 April 2026</strong> (version 1.0). Delito is
               operated by <strong>Deepanshu Verma</strong>, a sole proprietor registered at Gali No-01 Verma Colony,
               Hathras, Uttar Pradesh 204101, India. For questions or grievances, contact{" "}
-              <a href="mailto:grievance@delito.in" style={{ color: "#187427", fontWeight: 600 }}>
-                grievance@delito.in
+              <a href="mailto:teams@delitofoods.com" style={{ color: "#187427", fontWeight: 600 }}>
+                teams@delitofoods.com
               </a>
               .
             </p>

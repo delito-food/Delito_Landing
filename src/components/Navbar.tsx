@@ -31,7 +31,7 @@ export default function Navbar() {
     <header className="wrap site-head">
       <nav className="nav" aria-label="Main">
         <Link href="/" className="nav-logo" aria-label="Delito home" onClick={closeMenu}>
-          <Image src="/images/makeover/delito-icon.png" alt="Delito" width={44} height={46} preload />
+          <Image src="/images/makeover/delito-icon.png" alt="Delito Foods logo" width={44} height={46} preload />
         </Link>
         <div className="nav-links">
           {navLinks.map((link) => (

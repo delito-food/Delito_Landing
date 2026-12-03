@@ -13,9 +13,11 @@ import Faq from "@/components/delito/home/Faq";
 import DownloadPanel from "@/components/delito/home/DownloadPanel";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: {
+    absolute: "Delito Foods: Food Delivery App in Hathras | No Delivery Fee",
+  },
   description:
-    "Order from the restaurants you already love in Hathras with no delivery fee and no platform fee. Download the Delito app on Google Play.",
+    "Delito is Hathras's own food delivery app. Order from 40+ local restaurants and street food stalls with no delivery fee and no platform fee. Download Delito on Google Play.",
   alternates: {
     canonical: "/",
   },

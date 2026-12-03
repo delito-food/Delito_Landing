@@ -75,8 +75,8 @@ function DocView({ doc }: { doc: LegalDocument }) {
         ))}
         <p style={{ margin: "8px 0 0", paddingTop: "24px", borderTop: "1px solid #DCE9D5", fontSize: "15px", color: "#4E5F50" }}>
           For any questions about these policies, contact us at{" "}
-          <a href="mailto:grievance@delito.in" style={{ color: "#187427", fontWeight: 600 }}>
-            grievance@delito.in
+          <a href="mailto:teams@delitofoods.com" style={{ color: "#187427", fontWeight: 600 }}>
+            teams@delitofoods.com
           </a>{" "}
           or{" "}
           <a href="mailto:Delitosupportt@gmail.com" style={{ color: "#187427", fontWeight: 600 }}>

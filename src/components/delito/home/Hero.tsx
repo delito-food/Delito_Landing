@@ -8,11 +8,25 @@ export default function Hero() {
       <div className="hero">
         <div className="hero-copy">
           <h1 className="h1">
+            <span
+              style={{
+                display: "block",
+                fontSize: "18px",
+                fontWeight: 700,
+                fontStretch: "100%",
+                letterSpacing: "0",
+                lineHeight: 1.3,
+                color: "#187427",
+                marginBottom: "14px",
+              }}
+            >
+              Delito · Food delivery app in Hathras
+            </span>
             Same food.
             <br />
             Smaller bill.
           </h1>
-          <p className="lead" style={{ maxWidth: "520px" }}>Order from the restaurants you already love, with no delivery fee and no platform fee. Once the rider picks up your food, it reaches you in about 10 minutes.</p>
+          <p className="lead" style={{ maxWidth: "520px" }}>Order from the Hathras restaurants you already love, with no delivery fee and no platform fee. Once the rider picks up your food, it reaches you in about 10 minutes.</p>
           <div className="hero-cta">
             <a className="badge d-only" href={PLAY_STORE_URL}>
               <Image src="/images/makeover/google-play-badge.png" alt="Get it on Google Play" width={180} height={53} preload />

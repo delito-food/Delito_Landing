@@ -9,6 +9,12 @@ export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61560328274
 export const BUSINESS_ADDRESS = "0, Verma Colony, Gali No. 1, Hathras, Uttar Pradesh 204101";
 export const GSTIN = "09CAMPV6339R1ZD";
 export const FSSAI = "22726884000160";
+/* Who legally runs Delito. Shown on the About page, footer and in Google structured data. */
+export const OWNER_NAME = "Deepanshu Verma";
+export const LEGAL_STATUS = "sole proprietorship";
+/* Website developer. Kept in page metadata and structured data only, not shown on the page. */
+export const DEVELOPER_NAME = "Anmol Upadhyay";
+export const SUPPORT_HOURS = "every day from 9 AM to 10 PM";
 
 /* Restaurants shown in the scrolling strip above "Run a restaurant or a food stall?". Edit freely. */
 export const FEATURED_RESTAURANTS = [

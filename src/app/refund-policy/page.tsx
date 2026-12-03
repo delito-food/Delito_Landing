@@ -5,7 +5,10 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Refund & Cancellation Policy",
   description:
-    "Learn about Delito's refund, cancellation, and return policy for food orders, payments, and vendor settlements.",
+    "Delito's refund and cancellation policy for food orders in Hathras: refunds, cancellations, payments and vendor settlements.",
+  alternates: {
+    canonical: "/refund-policy",
+  },
 };
 
 const highlights = [
@@ -67,7 +70,7 @@ const sections = [
       "**Step 4:** Provide a brief description and attach photo evidence where applicable (especially for wrong or spoiled food complaints).",
       "**Step 5:** Submit the request. You will receive an acknowledgment within **2 hours**.",
       "**Step 6:** Delito's support team will investigate and communicate the resolution within **24–48 hours**.",
-      "Refund requests can also be raised by contacting our support team at **support@delito.com** or through the in-app chat.",
+      "Refund requests can also be raised by contacting our support team at **Delitosupportt@gmail.com** or through the in-app chat.",
     ],
   },
   {
@@ -121,7 +124,7 @@ const sections = [
     content: [
       "Chargebacks are deducted from the vendor's next applicable weekly settlement.",
       "Vendors will receive a detailed settlement statement reflecting all chargeback deductions with order references.",
-      "Vendors may dispute a chargeback by raising a ticket at **vendors@delito.com** within **7 days** of receiving the settlement statement.",
+      "Vendors may dispute a chargeback by raising a ticket at **Delitosupportt@gmail.com** within **7 days** of receiving the settlement statement.",
       "Delito will review the dispute and provide a resolution within **10 business days**.",
     ],
   },
@@ -238,13 +241,13 @@ export default function RefundPolicyPage() {
             <div className="band">
               <div>
                 <h2>Need help with a refund?</h2>
-                <p>Our support team is available Monday to Sunday, 8:00 AM to 11:00 PM IST.</p>
+                <p>Our support team is available every day from 9 AM to 10 PM IST.</p>
                 <p style={{ marginTop: "6px", fontSize: "15px" }}>
-                  Vendors: vendors@delito.com. Delivery partners: riders@delito.com
+                  Restaurants and delivery partners can also call or WhatsApp +91 74175 48430.
                 </p>
               </div>
               <div className="band-actions">
-                <a className="btn btn-w" href="mailto:support@delito.com">
+                <a className="btn btn-w" href="mailto:Delitosupportt@gmail.com">
                   Contact support
                 </a>
               </div>

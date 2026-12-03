@@ -58,7 +58,7 @@ export default function PocketScreen() {
       <div style={{ position: "relative", zIndex: "1", display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "12px", padding: "14px 16px 0" }}>
         <div style={{ borderRadius: "18px", background: "#FFFFFF", boxShadow: "0 1px 3px rgba(31,27,22,.10), 0 0 0 1px #EDE5D8", overflow: "hidden" }}>
           <div style={{ position: "relative", height: "136px" }}>
-            <Image src="/images/makeover/samosa-plate.jpg" alt="" width={168} height={168} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src="/images/makeover/samosa-plate.jpg" alt="Samosa plate" width={168} height={168} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             <span style={{ position: "absolute", left: "8px", top: "8px", width: "14px", height: "14px", border: "1.5px solid #0F8A00", borderRadius: "3px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#0F8A00" }} />
             </span>
@@ -86,7 +86,7 @@ export default function PocketScreen() {
         </div>
         <div style={{ borderRadius: "18px", background: "#FFFFFF", boxShadow: "0 1px 3px rgba(31,27,22,.10), 0 0 0 1px #EDE5D8", overflow: "hidden" }}>
           <div style={{ position: "relative", height: "136px" }}>
-            <Image src="/images/makeover/vada-pav.jpg" alt="" width={168} height={168} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src="/images/makeover/vada-pav.jpg" alt="Vada pav" width={168} height={168} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             <span style={{ position: "absolute", left: "8px", top: "8px", width: "14px", height: "14px", border: "1.5px solid #0F8A00", borderRadius: "3px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#0F8A00" }} />
             </span>
@@ -115,7 +115,7 @@ export default function PocketScreen() {
         </div>
         <div style={{ borderRadius: "18px", background: "#FFFFFF", boxShadow: "0 1px 3px rgba(31,27,22,.10), 0 0 0 1px #EDE5D8", overflow: "hidden" }}>
           <div style={{ position: "relative", height: "136px" }}>
-            <Image src="/images/makeover/veg-momos.jpg" alt="" width={168} height={168} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src="/images/makeover/veg-momos.jpg" alt="Veg momos" width={168} height={168} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             <span style={{ position: "absolute", left: "8px", top: "8px", width: "14px", height: "14px", border: "1.5px solid #0F8A00", borderRadius: "3px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#0F8A00" }} />
             </span>
@@ -128,7 +128,7 @@ export default function PocketScreen() {
         </div>
         <div style={{ borderRadius: "18px", background: "#FFFFFF", boxShadow: "0 1px 3px rgba(31,27,22,.10), 0 0 0 1px #EDE5D8", overflow: "hidden" }}>
           <div style={{ position: "relative", height: "136px" }}>
-            <Image src="/images/makeover/masala-dosa.jpg" alt="" width={168} height={168} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src="/images/makeover/masala-dosa.jpg" alt="Masala dosa" width={168} height={168} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             <span style={{ position: "absolute", left: "8px", top: "8px", width: "14px", height: "14px", border: "1.5px solid #0F8A00", borderRadius: "3px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box" }}>
               <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#0F8A00" }} />
             </span>

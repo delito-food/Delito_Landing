@@ -20,7 +20,7 @@ export default function DownloadPanel() {
           <a className="pill pill-w m-only" href={PLAY_STORE_URL}>
             Get it on Google Play
           </a>
-          <Image src="/images/makeover/delivery-rider.webp" alt="" width={230} height={269} className="cut drider" />
+          <Image src="/images/makeover/delivery-rider.webp" alt="Delito delivery rider on a scooter" width={230} height={269} className="cut drider" />
         </div>
       </div>
       <RestaurantMarquee />

@@ -1,0 +1,11 @@
+/* TEAM */
+Business: Delito Foods (Delito), Hathras, Uttar Pradesh, India
+Website: https://www.delitofoods.com
+
+Developer: Anmol Upadhyay
+Role: Website design and development
+
+/* SITE */
+Last update: 2026/12/03
+Language: English (India)
+Built with: Next.js, React, Tailwind CSS

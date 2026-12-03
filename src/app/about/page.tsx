@@ -1,7 +1,18 @@
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { BUSINESS_ADDRESS, PHONE_DISPLAY, PHONE_TEL, PLAY_STORE_URL, SUPPORT_EMAIL, WHATSAPP_URL } from "@/lib/site";
+import {
+  BUSINESS_ADDRESS,
+  FSSAI,
+  GSTIN,
+  OWNER_NAME,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  PLAY_STORE_URL,
+  SUPPORT_EMAIL,
+  SUPPORT_HOURS,
+  WHATSAPP_URL,
+} from "@/lib/site";
 
 const values = [
   {
@@ -38,14 +49,15 @@ export default function AboutPage() {
         <section className="wrap page-head">
           <div className="page-split">
             <div>
-              <h1 className="h1">Serving happiness, one meal at a time</h1>
+              <h1 className="h1">About Delito, Hathras&apos;s own food delivery app</h1>
               <p className="lead">
-                We believe great food brings people together. Delito is on a mission to deliver joy one meal at a time,
-                sustainably and hygienically.
+                Delito (also written Delito Foods) is a food delivery app made in Hathras, Uttar Pradesh. We connect you
+                with the restaurants and street food stalls you already love, and we never charge a delivery fee or a
+                platform fee.
               </p>
               <div style={{ display: "flex", alignItems: "center", gap: "16px", marginTop: "32px", flexWrap: "wrap" }}>
                 <a className="badge" href={PLAY_STORE_URL} aria-label="Get Delito on Google Play">
-                  <Image src="/images/makeover/google-play-badge.png" alt="" width={180} height={53} preload />
+                  <Image src="/images/makeover/google-play-badge.png" alt="Get Delito on Google Play" width={180} height={53} preload />
                 </a>
                 <a className="btn btn-line" href={WHATSAPP_URL}>
                   Message us on WhatsApp
@@ -153,11 +165,31 @@ export default function AboutPage() {
             </div>
             <Image
               src="/images/makeover/delito-rider-mascot.webp"
-              alt=""
+              alt="Delito delivery rider mascot"
               width={190}
               height={295}
               className="cut support-mascot"
             />
+          </div>
+        </section>
+
+        <section className="wrap sec" style={{ paddingTop: "24px" }}>
+          <h2 className="h2">Who runs Delito</h2>
+          <div className="prose" style={{ marginTop: "24px", maxWidth: "720px" }}>
+            <p>
+              Delito is a{" "}
+              <strong>sole proprietorship owned and run by {OWNER_NAME}</strong>, based in Hathras, Uttar Pradesh. It
+              trades under the name Delito, and the website is delitofoods.com. Delito is not a company or an LLP, and
+              it has no connection with other businesses that use a similar name.
+            </p>
+            <p>
+              We are registered for GST (GSTIN {GSTIN}) and hold FSSAI licence {FSSAI}. Our registered address is{" "}
+              {BUSINESS_ADDRESS}.
+            </p>
+            <p>
+              Delito serves Hathras city, with 40+ partner restaurants and food stalls on the app. You can download it
+              free from <a href={PLAY_STORE_URL}>Google Play</a>.
+            </p>
           </div>
         </section>
 
@@ -177,7 +209,7 @@ export default function AboutPage() {
             <div className="rule">
               <h3>Call or WhatsApp</h3>
               <p>
-                <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>, every day from 9 AM to 10 PM
+                <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>, {SUPPORT_HOURS}
               </p>
             </div>
           </div>

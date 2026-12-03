@@ -49,7 +49,7 @@ export default function InvitePage() {
 
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "18px", marginTop: "32px" }}>
           <a className="badge" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" aria-label="Get Delito on Google Play">
-            <Image src="/images/makeover/google-play-badge.png" alt="" width={180} height={53} />
+            <Image src="/images/makeover/google-play-badge.png" alt="Get Delito on Google Play" width={180} height={53} />
           </a>
           <Link href="/" style={{ fontWeight: 600, color: "#187427", textDecoration: "underline", textUnderlineOffset: "4px" }}>
             Explore Delito

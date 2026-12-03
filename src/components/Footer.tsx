@@ -26,7 +26,7 @@ export default function Footer() {
     <footer className="wrap site-foot">
       <div className="foot">
         <Link href="/" aria-label="Delito home">
-          <Image src="/images/makeover/delito-icon.png" alt="Delito" width={57} height={60} />
+          <Image src="/images/makeover/delito-icon.png" alt="Delito Foods logo" width={57} height={60} />
         </Link>
         <div className="foot-row">
           <a href={PHONE_TEL}>
@@ -59,7 +59,7 @@ export default function Footer() {
           ))}
         </nav>
         <div className="foot-bottom">
-          <span>© 2026 Delito Foods</span>
+          <span>© 2026 Delito Foods, Hathras</span>
           <div style={{ display: "flex", gap: "12px" }}>
             <a className="chip" href={INSTAGRAM_URL} aria-label="Delito on Instagram">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -90,7 +90,6 @@ export default function Footer() {
           <span>FSSAI licence {FSSAI}</span>
           <span>{BUSINESS_ADDRESS}</span>
         </div>
-        <p className="foot-credit" style={{ margin: 0 }}>Website by Anmol Upadhyay</p>
       </div>
     </footer>
   );
