@@ -1,6 +1,7 @@
-/* Delito Vendor app: an order arriving, being accepted and marked ready.
+/* Delito Vendor app: an order ringing, being accepted, marked ready and delivered.
    Built from vendorapp CategorizedOrdersList.kt, SwipeToAcceptButton.kt, PreparationTimeDialog.kt,
-   VendorDesign.kt and AppColors.kt (labels, status colours, layout). Static markup in screen pixels (360 x 800).
+   Navigation.kt (bottom bar), VendorDesign.kt and AppColors.kt (labels, status colours, layout).
+   Static markup in screen pixels (360 x 800).
    Every element with the "va" class is animated by the partner page's CSS (globals.css, "vendor app demo");
    without that CSS, or with reduced motion, the screen shows the new order waiting to be accepted. */
 
@@ -19,6 +20,7 @@ const C = {
   pending: "#FFA726",
   preparing: "#42A5F5",
   prepared: "#26A69A",
+  greenWash: "#F0F5E9",
 };
 
 const stack: CSSProperties = { display: "grid" };
@@ -110,6 +112,7 @@ export default function VendorOrderScreen() {
           ["vo-seca", "New orders", C.pending],
           ["vo-b", "Preparing", C.preparing],
           ["vo-secc", "Ready for pickup", C.prepared],
+          ["vo-secd", "Completed", C.prepared],
         ].map(([k, t, c]) => (
           <div key={k} className={`va ${k}`} style={{ ...cell, display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: 700 }}>
             <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: c }} />
@@ -119,18 +122,6 @@ export default function VendorOrderScreen() {
         ))}
       </div>
 
-      {/* empty state, before the order arrives and after it is done */}
-      <div className="va vo-empty" style={{ position: "absolute", left: 0, right: 0, top: "270px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "0 40px" }}>
-        <span style={{ width: "56px", height: "56px", borderRadius: "50%", background: C.band, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={C.text2} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 13h5l1.5 3h5L16 13h5" />
-            <path d="M5.5 5h13L21 13v6H3v-6z" />
-          </svg>
-        </span>
-        <div style={{ fontSize: "16px", fontWeight: 700, marginTop: "14px" }}>No new orders</div>
-        <div style={{ fontSize: "13px", color: C.text2, marginTop: "4px" }}>New orders arrive here, with a ring.</div>
-      </div>
-
       {/* the order */}
       <div className="va vo-card" style={{ margin: "0 14px", borderRadius: "18px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "16px 16px 14px", boxShadow: "0 10px 24px -18px rgba(31,27,22,.4)" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -138,10 +129,17 @@ export default function VendorOrderScreen() {
             <div style={{ fontSize: "16px", fontWeight: 700 }}>#K7Q2XD</div>
             <div style={{ fontSize: "12.5px", color: C.text2, marginTop: "2px" }}>Just now · Paid online</div>
           </div>
-          <span style={stack}>
-            <Chip label="Pending" color={C.pending} className="va vo-a" />
-            <Chip label="Preparing" color={C.preparing} className="va vo-b" />
-            <Chip label="Prepared" color={C.prepared} className="va vo-c" />
+          <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <svg className="va vo-bell" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={C.pending} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9" />
+              <path d="M10 20a2 2 0 0 0 4 0" />
+            </svg>
+            <span style={stack}>
+              <Chip label="Pending" color={C.pending} className="va vo-a" />
+              <Chip label="Preparing" color={C.preparing} className="va vo-b" />
+              <Chip label="Prepared" color={C.prepared} className="va vo-c" />
+              <Chip label="Delivered" color={C.prepared} className="va vo-d" />
+            </span>
           </span>
         </div>
         <div style={{ height: "1px", background: C.hairline, margin: "12px 0 6px" }} />
@@ -189,7 +187,36 @@ export default function VendorOrderScreen() {
               Delivery partner
             </div>
           </div>
+          <div className="va vo-d" style={{ position: "absolute", inset: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", borderRadius: "12px", background: "rgba(38,166,154,.1)", padding: "16px" }}>
+              <span style={{ width: "36px", height: "36px", borderRadius: "50%", background: C.prepared, display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
+              </span>
+              <div>
+                <div style={{ fontSize: "16px", fontWeight: 700 }}>Delivered</div>
+                <div style={{ fontSize: "12px", color: C.text2, marginTop: "2px" }}>08 Dec, 01:12 PM</div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* bottom bar (Navigation.kt) */}
+      <div style={{ position: "absolute", left: "16px", right: "16px", bottom: "24px", height: "64px", borderRadius: "24px", background: C.surface, border: `1px solid ${C.hairline}`, display: "flex", alignItems: "center", justifyContent: "space-evenly", padding: "0 8px" }}>
+        {[
+          ["Welcome", "M4 11l8-6.5 8 6.5V20h-5.5v-5.5h-5V20H4z", true],
+          ["Orders", "M12 7v5l3 2M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4v4h4", false],
+          ["Profile", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1-3.8 4-5.5 7.5-5.5s6.5 1.7 7.5 5.5", false],
+        ].map(([label, d, on]) => (
+          <span key={label as string} style={{ width: "72px", height: "52px", borderRadius: "16px", background: on ? C.greenWash : "transparent", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "3px", color: on ? C.green : C.text3, fontSize: "11px", fontWeight: on ? 700 : 500 }}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" strokeWidth={on ? 0 : 1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d={d as string} />
+            </svg>
+            {label}
+          </span>
+        ))}
       </div>
 
       {/* Accept Order dialog (PreparationTimeDialog) */}

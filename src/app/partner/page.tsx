@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Phone from "@/components/delito/Phone";
 import LiveOnView from "@/components/delito/LiveOnView";
+import { Flip } from "@/components/delito/screens/VendorOrderScreen";
 import { FEATURED_RESTAURANTS, PHONE_DISPLAY, PHONE_TEL, SUPPORT_HOURS, WHATSAPP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -50,7 +51,7 @@ const FLOW = [
   { title: "Order rings", text: "Even on a locked phone" },
   { title: "Slide to accept", text: "Pick a ready time, tap Accept" },
   { title: "Slide to mark ready", text: "The rider collects with a PIN" },
-  { title: "Added to your earnings", text: "Today's total updates itself" },
+  { title: "Added to your earnings", text: "Your totals update on their own" },
 ];
 
 const STEPS = [
@@ -173,48 +174,59 @@ export default function PartnerPage() {
           <p className="note pt-note2">aur 30+ dukaanein, poore shehar mein</p>
         </section>
 
-        {/* The Delito Vendor app: an order goes from ring to earnings as you scroll */}
+        {/* The Delito Vendor app: one order goes from ring to earnings as you scroll */}
         <section className="wrap sec" id="vendor-app">
-          <LiveOnView className="pt-live" watch=".pt-app-phones">
+          <LiveOnView className="pt-live" watch=".pt-stage">
             <div className="pt-app">
               <div className="pt-app-head">
                 <div className="pt-app-id">
-                  <Image src="/vendor_logo.jpeg" alt="Delito Vendor app icon" width={512} height={512} className="pt-app-icon" />
+                  <Image src="/images/partner/delito-vendor-icon.webp" alt="Delito Vendor app icon" width={288} height={288} className="pt-app-icon" />
                   <div>
                     <p className="pt-app-name">Delito Vendor</p>
                     <p className="pt-app-sub">Your partner app</p>
                   </div>
                 </div>
-                <h2 className="h2">Your whole shop, in one simple app</h2>
+                <h2 className="h2 pt-app-title">
+                  Your whole shop, <span>in one simple app</span>
+                </h2>
               </div>
 
-              <div className="pt-flow">
-                <span className="pt-flow-rail" aria-hidden="true">
-                  <span className="va pt-flow-fill" />
-                </span>
-                <ol className="pt-flow-list">
+              <ol className="pt-flow">
                 {FLOW.map((f, i) => (
-                  <li key={f.title} className={`pt-fs pt-fs${i + 1}`}>
+                  <li key={f.title} className={`va pt-fs pt-fs${i + 1}`}>
                     <span className={`va pt-fs-dot pt-fs-dot${i + 1}`} aria-hidden="true">
-                      {i === 0 ? (
-                        <svg className="va pt-bell" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9" />
-                          <path d="M10 20a2 2 0 0 0 4 0" />
-                        </svg>
-                      ) : (
-                        i + 1
-                      )}
+                      {i + 1}
                     </span>
-                    <span className="va pt-fs-t">{f.title}</span>
-                    <span className="va pt-fs-s">{f.text}</span>
+                    <span className="pt-fs-t">{f.title}</span>
+                    <span className="pt-fs-s">{f.text}</span>
                   </li>
                 ))}
-                </ol>
-              </div>
+              </ol>
 
-              <div className="pt-app-phones">
-                <Phone screen="vendorEarnings" className="va pt-ph-back" />
-                <Phone screen="vendorOrder" className="va pt-ph-front" />
+              <div className="pt-stage">
+                <Phone screen="vendorOrder" className="pt-ph" />
+                <div className="pt-earn-wrap">
+                  <div className="va pt-toast" aria-hidden="true">
+                    <span>#K7Q2XD delivered</span>
+                    <strong>+₹212</strong>
+                  </div>
+                  <div className="va pt-earn" role="img" aria-label="Earnings summary in the Delito Vendor app: what you earned this week, your orders and your average earning per order">
+                    <p className="pt-earn-k">Earned this week</p>
+                    <div className="pt-earn-v">
+                      <Flip from="₹19,860" to="₹20,072" />
+                    </div>
+                    <div className="pt-earn-row">
+                      <div>
+                        <p className="pt-earn-l">Orders</p>
+                        <Flip from="94" to="95" />
+                      </div>
+                      <div>
+                        <p className="pt-earn-l">Average earning</p>
+                        <p className="pt-earn-n">₹211</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </LiveOnView>
