@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Phone from "../Phone";
 import RestaurantMarquee from "./RestaurantMarquee";
 import { PHONE_TEL, PLAY_STORE_URL } from "@/lib/site";
@@ -32,9 +33,14 @@ export default function DownloadPanel() {
           <h3 className="partner-title">Run a restaurant or a food stall?</h3>
           <p className="body" style={{ marginTop: "10px", maxWidth: "520px" }}>List your menu on Delito and pay a lower commission than on other apps, so your prices can stay honest.</p>
         </div>
-        <a className="btn btn-g" href={PHONE_TEL}>
-          Call to get listed
-        </a>
+        <div className="partner-actions">
+          <Link className="btn btn-g" href="/partner">
+            See how to sell on Delito
+          </Link>
+          <a className="partner-call" href={PHONE_TEL}>
+            or call to get listed
+          </a>
+        </div>
       </div>
     </section>
   );

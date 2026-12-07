@@ -4,8 +4,10 @@ import PocketScreen from "./screens/PocketScreen";
 import TrackScreen from "./screens/TrackScreen";
 import CheckoutScreen from "./screens/CheckoutScreen";
 import HungerScreen from "./screens/HungerScreen";
+import VendorOrderScreen from "./screens/VendorOrderScreen";
+import VendorEarningsScreen from "./screens/VendorEarningsScreen";
 
-export type ScreenName = "home" | "pocket" | "track" | "checkout" | "hunger";
+export type ScreenName = "home" | "pocket" | "track" | "checkout" | "hunger" | "vendorOrder" | "vendorEarnings";
 
 const SCREENS: Record<ScreenName, () => React.JSX.Element> = {
   home: HomeScreen,
@@ -13,6 +15,8 @@ const SCREENS: Record<ScreenName, () => React.JSX.Element> = {
   track: TrackScreen,
   checkout: CheckoutScreen,
   hunger: HungerScreen,
+  vendorOrder: VendorOrderScreen,
+  vendorEarnings: VendorEarningsScreen,
 };
 
 const LABELS: Record<ScreenName, string> = {
@@ -21,6 +25,8 @@ const LABELS: Record<ScreenName, string> = {
   checkout: "Delito checkout screen with no delivery fee and no platform fee",
   track: "Live rider tracking screen in the Delito app",
   hunger: "Hunger Game screen in the Delito app",
+  vendorOrder: "Delito Vendor app with a new order and a Slide to accept button",
+  vendorEarnings: "Earnings summary in the Delito Vendor app",
 };
 
 /* Body slabs, back to front. Stacked a few px apart they give a tilted frame its thickness.

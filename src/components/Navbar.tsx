@@ -10,6 +10,7 @@ const navLinks = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Services", href: "/#services" },
+  { label: "For restaurants", href: "/partner" },
   { label: "Contact Us", href: "/#contact-us" },
 ];
 

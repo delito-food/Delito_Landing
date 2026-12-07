@@ -15,7 +15,7 @@ import {
 const pageLinks = [
   { label: "About Delito", href: "/about" },
   { label: "FAQ", href: "/faq" },
-  { label: "Restaurant partners", href: "/faq#restaurant-partners" },
+  { label: "Restaurant partners", href: "/partner" },
   { label: "Delivery partners", href: "/faq#delivery-partners" },
   { label: "Legal", href: "/legal" },
   { label: "Verify a certificate", href: "/certificate" },
