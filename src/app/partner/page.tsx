@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Phone from "@/components/delito/Phone";
+import LiveOnView from "@/components/delito/LiveOnView";
 import { FEATURED_RESTAURANTS, PHONE_DISPLAY, PHONE_TEL, SUPPORT_HOURS, WHATSAPP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,6 +43,14 @@ const BENEFITS = [
     title: "In Hindi or English",
     text: "The Delito Vendor app works in Hindi and English, so anyone at your counter can take orders without training.",
   },
+];
+
+/* The four moments the vendor-app demo walks through. Keep them short: the phones tell the rest. */
+const FLOW = [
+  { title: "Order rings", text: "Even on a locked phone" },
+  { title: "Slide to accept", text: "Pick a ready time, tap Accept" },
+  { title: "Slide to mark ready", text: "The rider collects with a PIN" },
+  { title: "Added to your earnings", text: "Today's total updates itself" },
 ];
 
 const STEPS = [
@@ -164,60 +173,51 @@ export default function PartnerPage() {
           <p className="note pt-note2">aur 30+ dukaanein, poore shehar mein</p>
         </section>
 
-        {/* The Delito Vendor app */}
+        {/* The Delito Vendor app: an order goes from ring to earnings as you scroll */}
         <section className="wrap sec" id="vendor-app">
-          <div className="pt-app">
-            <div className="pt-app-copy">
-              <div className="pt-app-id">
-                <Image src="/vendor_logo.jpeg" alt="Delito Vendor app icon" width={512} height={512} className="pt-app-icon" />
-                <div>
-                  <p className="pt-app-name">Delito Vendor</p>
-                  <p className="pt-app-sub">The app you run your shop from</p>
-                </div>
-              </div>
-              <h2 className="h2">Your whole shop, in one simple app</h2>
-              <p className="lead" style={{ marginTop: "16px", maxWidth: "540px" }}>
-                Made for a busy counter, not an office: big buttons, clear numbers and alerts you can hear over the kitchen.
-              </p>
-
-              <div className="pt-feats">
-                <div className="pt-feat">
-                  <h3>Order to pickup in 2 steps</h3>
-                  <p>Slide to accept and choose when it will be ready. When the food is packed, slide to mark it ready. That&apos;s the whole job.</p>
-                  <div className="pt-slides" aria-hidden="true">
-                    <span className="pt-slide">
-                      <span className="pt-knob">1</span>Slide to accept
-                    </span>
-                    <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#187427" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M1 7h19M14 1l6 6-6 6" />
-                    </svg>
-                    <span className="pt-slide">
-                      <span className="pt-knob">2</span>Slide to mark ready
-                    </span>
+          <LiveOnView className="pt-live" watch=".pt-app-phones">
+            <div className="pt-app">
+              <div className="pt-app-head">
+                <div className="pt-app-id">
+                  <Image src="/vendor_logo.jpeg" alt="Delito Vendor app icon" width={512} height={512} className="pt-app-icon" />
+                  <div>
+                    <p className="pt-app-name">Delito Vendor</p>
+                    <p className="pt-app-sub">Your partner app</p>
                   </div>
                 </div>
-                <div className="pt-feat">
-                  <h3>You will never miss an order</h3>
-                  <p>
-                    Every new order rings loudly, even with the phone locked, and a floating bubble shows it on top of any
-                    other app. You get a full 10 minutes to accept.
-                  </p>
-                </div>
-                <div className="pt-feat">
-                  <h3>Earnings summary at a glance</h3>
-                  <p>
-                    See what you earned today, this week, this month or all time, how many orders came in and your average
-                    per order. Download reports as PDF or CSV whenever you need them.
-                  </p>
-                </div>
+                <h2 className="h2">Your whole shop, in one simple app</h2>
+              </div>
+
+              <div className="pt-flow">
+                <span className="pt-flow-rail" aria-hidden="true">
+                  <span className="va pt-flow-fill" />
+                </span>
+                <ol className="pt-flow-list">
+                {FLOW.map((f, i) => (
+                  <li key={f.title} className={`pt-fs pt-fs${i + 1}`}>
+                    <span className={`va pt-fs-dot pt-fs-dot${i + 1}`} aria-hidden="true">
+                      {i === 0 ? (
+                        <svg className="va pt-bell" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9" />
+                          <path d="M10 20a2 2 0 0 0 4 0" />
+                        </svg>
+                      ) : (
+                        i + 1
+                      )}
+                    </span>
+                    <span className="va pt-fs-t">{f.title}</span>
+                    <span className="va pt-fs-s">{f.text}</span>
+                  </li>
+                ))}
+                </ol>
+              </div>
+
+              <div className="pt-app-phones">
+                <Phone screen="vendorEarnings" className="va pt-ph-back" />
+                <Phone screen="vendorOrder" className="va pt-ph-front" />
               </div>
             </div>
-            <div className="pt-app-phones">
-              <Phone screen="vendorEarnings" className="pt-ph-back" />
-              <Phone screen="vendorOrder" className="pt-ph-front" />
-              <p className="note pt-note4">Bas slide karo, order pakka</p>
-            </div>
-          </div>
+          </LiveOnView>
         </section>
 
         {/* What you get */}

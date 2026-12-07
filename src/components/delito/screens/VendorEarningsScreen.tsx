@@ -1,5 +1,9 @@
 /* Delito Vendor app, Earnings summary. Built from vendorapp EarningSummaryScreen.kt
-   (period chips, "Earned today" card on MoneyInk, orders, average earning, order counts, recent payments). Static markup in screen pixels (360 x 800). */
+   (period chips, "Earned today" card on MoneyInk, orders, average earning, order counts, recent payments). Static markup in screen pixels (360 x 800).
+   The "va" elements are animated by the partner page's CSS: once the order on the Orders screen is done,
+   today's total, the counts and the payments list update. */
+
+import { Flip } from "./VendorOrderScreen";
 
 const C = {
   canvas: "#FBF7EF",
@@ -16,6 +20,7 @@ const PAYMENTS: [string, string, string][] = [
   ["#K7Q2XD", "08 Dec, 01:12 PM", "+₹212"],
   ["#P3M9TA", "08 Dec, 12:47 PM", "+₹168"],
   ["#W2B6NE", "08 Dec, 12:05 PM", "+₹304"],
+  ["#H4J8RV", "08 Dec, 11:38 AM", "+₹146"],
 ];
 
 export default function VendorEarningsScreen() {
@@ -40,7 +45,7 @@ export default function VendorEarningsScreen() {
 
       <div style={{ margin: "0 16px", borderRadius: "18px", background: C.moneyInk, padding: "20px 20px 22px", color: "#fff" }}>
         <div style={{ fontSize: "13px", color: "rgba(255,255,255,.6)" }}>Earned today</div>
-        <div style={{ fontSize: "34px", fontWeight: 700, letterSpacing: "-.6px", marginTop: "4px" }}>₹3,480</div>
+        <Flip from="₹3,268" to="₹3,480" style={{ fontSize: "34px", fontWeight: 700, letterSpacing: "-.6px", marginTop: "4px" }} />
         <div style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "10px", fontSize: "12.5px", color: "#A7D98B", fontWeight: 600 }}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M5 15l7-7 7 7" />
@@ -51,40 +56,44 @@ export default function VendorEarningsScreen() {
 
       <div style={{ display: "flex", gap: "10px", margin: "12px 16px 0" }}>
         {[
-          ["Orders", "18"],
-          ["Average earning", "₹193"],
-        ].map(([l, v]) => (
+          ["Orders", "17", "18"],
+          ["Average earning", "₹192", "₹193"],
+        ].map(([l, a, b]) => (
           <div key={l} style={{ flex: 1, borderRadius: "16px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "14px 16px" }}>
             <div style={{ fontSize: "12px", color: C.text2 }}>{l}</div>
-            <div style={{ fontSize: "22px", fontWeight: 700, marginTop: "4px" }}>{v}</div>
+            <Flip from={a} to={b} style={{ fontSize: "22px", fontWeight: 700, marginTop: "4px" }} />
           </div>
         ))}
       </div>
 
       <div style={{ margin: "12px 16px 0", borderRadius: "16px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "6px 16px" }}>
         {[
-          ["Completed", "17", "#2E7D32"],
-          ["Pending", "1", "#C88A00"],
-          ["Cancelled", "0", "#B3261E"],
-        ].map(([l, v, c], i) => (
+          ["Completed", "17", "18", "#26A69A"],
+          ["Pending", "0", "0", "#FFA726"],
+          ["Cancelled", "0", "0", "#E53935"],
+        ].map(([l, a, b, c], i) => (
           <div key={l} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 0", borderTop: i ? `1px solid ${C.hairline}` : "none" }}>
             <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: c }} />
             <span style={{ flex: 1, fontSize: "13.5px", color: C.text2 }}>{l}</span>
-            <span style={{ fontSize: "14px", fontWeight: 600 }}>{v}</span>
+            <Flip from={a} to={b} style={{ fontSize: "14px", fontWeight: 600 }} />
           </div>
         ))}
       </div>
 
       <div style={{ margin: "18px 16px 8px", fontSize: "15px", fontWeight: 700 }}>Recent payments</div>
-      {PAYMENTS.map(([id, t, amt]) => (
-        <div key={id} style={{ display: "flex", alignItems: "center", margin: "0 16px 8px", borderRadius: "14px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "12px 16px" }}>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontSize: "14px", fontWeight: 600 }}>{id}</div>
-            <div style={{ fontSize: "11.5px", color: "#9A9187", marginTop: "2px" }}>{t}</div>
-          </div>
-          <span style={{ fontSize: "15px", fontWeight: 700, color: C.green, letterSpacing: "-.2px" }}>{amt}</span>
+      <div style={{ height: "250px", overflow: "hidden" }}>
+        <div className="va ve-pays">
+          {PAYMENTS.map(([id, t, amt], i) => (
+            <div key={id} className={i === 0 ? "va ve-paynew" : undefined} style={{ display: "flex", alignItems: "center", height: "54px", boxSizing: "border-box", margin: "0 16px 8px", borderRadius: "14px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "0 16px" }}>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: "14px", fontWeight: 600 }}>{id}</div>
+                <div style={{ fontSize: "11.5px", color: "#9A9187", marginTop: "2px" }}>{t}</div>
+              </div>
+              <span style={{ fontSize: "15px", fontWeight: 700, color: C.green, letterSpacing: "-.2px" }}>{amt}</span>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }

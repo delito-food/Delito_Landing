@@ -25,7 +25,7 @@ const LABELS: Record<ScreenName, string> = {
   checkout: "Delito checkout screen with no delivery fee and no platform fee",
   track: "Live rider tracking screen in the Delito app",
   hunger: "Hunger Game screen in the Delito app",
-  vendorOrder: "Delito Vendor app with a new order and a Slide to accept button",
+  vendorOrder: "Delito Vendor app: a new order is accepted with one slide, marked ready with a second, and leaves a pickup PIN for the rider",
   vendorEarnings: "Earnings summary in the Delito Vendor app",
 };
 

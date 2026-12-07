@@ -1,5 +1,10 @@
-/* Delito Vendor app, Orders tab with a new order waiting. Built from vendorapp CategorizedOrdersList.kt
-   and SwipeToAcceptButton.kt (labels, colours and layout). Static markup in screen pixels (360 x 800). */
+/* Delito Vendor app: an order arriving, being accepted and marked ready.
+   Built from vendorapp CategorizedOrdersList.kt, SwipeToAcceptButton.kt, PreparationTimeDialog.kt,
+   VendorDesign.kt and AppColors.kt (labels, status colours, layout). Static markup in screen pixels (360 x 800).
+   Every element with the "va" class is animated by the partner page's CSS (globals.css, "vendor app demo");
+   without that CSS, or with reduced motion, the screen shows the new order waiting to be accepted. */
+
+import type { CSSProperties } from "react";
 
 const C = {
   canvas: "#FBF7EF",
@@ -10,52 +15,134 @@ const C = {
   text2: "#6E6559",
   text3: "#9A9187",
   green: "#25671E",
-  gold: "#F2B50B",
-  goldWash: "#FDF6E3",
+  success: "#4CAF50",
+  pending: "#FFA726",
+  preparing: "#42A5F5",
+  prepared: "#26A69A",
 };
 
-function Item({ qty, name, note }: { qty: number; name: string; note?: string }) {
+const stack: CSSProperties = { display: "grid" };
+const cell: CSSProperties = { gridArea: "1 / 1" };
+
+function Chip({ label, color, className }: { label: string; color: string; className: string }) {
   return (
-    <div style={{ display: "flex", alignItems: "baseline", gap: "10px", padding: "7px 0" }}>
-      <span style={{ fontSize: "21px", fontWeight: 700, color: "#C88A00", minWidth: "30px" }}>{qty}×</span>
+    <span className={className} style={{ ...cell, justifySelf: "end", height: "24px", padding: "0 10px", borderRadius: "8px", background: `${color}1F`, color, fontSize: "11.5px", fontWeight: 700, display: "inline-flex", alignItems: "center" }}>
+      {label}
+    </span>
+  );
+}
+
+function Slider({ label, n }: { label: string; n: 1 | 2 }) {
+  return (
+    <div style={{ position: "relative", height: "50px", borderRadius: "25px", background: "#E8F5E9", display: "flex", alignItems: "center", justifyContent: "center", color: "#2E7D32", fontSize: "14px", fontWeight: 600, overflow: "hidden" }}>
+      <span className={`va vo-fill vo-fill${n}`} style={{ position: "absolute", inset: 0, borderRadius: "25px", background: "rgba(76,175,80,.32)" }} />
+      <span className={`va vo-label${n}`} style={{ position: "relative" }}>
+        {label}
+      </span>
+      <span className={`va vo-knob${n}`} style={{ position: "absolute", left: "4px", top: "4px", width: "42px", height: "42px", borderRadius: "50%", background: C.success, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 2px 6px rgba(0,0,0,.18)" }}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </span>
+    </div>
+  );
+}
+
+function Item({ qty, name, note }: { qty: number; name: string; note: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "baseline", gap: "10px", padding: "6px 0" }}>
+      <span className="va vo-qty" style={{ fontSize: "21px", fontWeight: 700, color: C.pending, minWidth: "30px" }}>
+        {qty}×
+      </span>
       <div>
-        <div style={{ fontSize: "19px", fontWeight: 600, color: C.text, lineHeight: 1.2 }}>{name}</div>
-        {note && <div style={{ fontSize: "13px", color: C.green, fontWeight: 600, marginTop: "3px" }}>{note}</div>}
+        <div style={{ fontSize: "19px", fontWeight: 600, lineHeight: 1.2 }}>{name}</div>
+        <div style={{ fontSize: "13px", color: C.green, fontWeight: 600, marginTop: "3px" }}>{note}</div>
       </div>
     </div>
+  );
+}
+
+/** A number that changes once the order is delivered: old and new value stacked, the CSS swaps them. */
+export function Flip({ from, to, style }: { from: string; to: string; style?: CSSProperties }) {
+  return (
+    <span style={{ ...stack, ...style }}>
+      <span className="va v-old" style={cell}>
+        {from}
+      </span>
+      <span className="va v-new" style={cell}>
+        {to}
+      </span>
+    </span>
   );
 }
 
 export default function VendorOrderScreen() {
   return (
     <div style={{ position: "relative", width: "360px", height: "800px", overflow: "hidden", background: C.canvas, fontFamily: "var(--font-roboto)", color: C.text, boxSizing: "border-box", paddingTop: "38px", fontVariantNumeric: "tabular-nums" }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "56px", padding: "0 18px" }}>
-        <div style={{ fontSize: "22px", fontWeight: 700 }}>Orders</div>
+      {/* top bar */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "60px", padding: "0 18px" }}>
+        <div>
+          <div style={{ fontSize: "12.5px", color: C.text2 }}>Welcome</div>
+          <div style={{ fontSize: "21px", fontWeight: 700, marginTop: "1px" }}>Good Afternoon</div>
+        </div>
         <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", height: "30px", padding: "0 12px", borderRadius: "15px", background: "#E6F0E2", color: C.green, fontSize: "13px", fontWeight: 600 }}>
           <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#48A111" }} />
           Online
         </span>
       </div>
-      <div style={{ display: "flex", gap: "8px", padding: "4px 18px 12px" }}>
+
+      {/* today */}
+      <div style={{ display: "flex", gap: "10px", margin: "6px 14px 0" }}>
         {[
-          ["New", "1", true],
-          ["Preparing", "2", false],
-          ["Ready", "1", false],
-        ].map(([label, n, on]) => (
-          <span key={label as string} style={{ display: "inline-flex", alignItems: "center", gap: "6px", height: "32px", padding: "0 12px", borderRadius: "9px", border: `1px solid ${on ? C.green : C.hairline}`, background: on ? C.green : C.surface, color: on ? "#fff" : C.text2, fontSize: "13px", fontWeight: on ? 600 : 500 }}>
-            {label}
-            <span style={{ fontSize: "12px", opacity: 0.8 }}>{n}</span>
-          </span>
+          ["Today's Orders", "17", "18"],
+          ["Today's Earnings", "₹3,268", "₹3,480"],
+        ].map(([l, a, b]) => (
+          <div key={l} style={{ flex: 1, borderRadius: "14px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "10px 14px" }}>
+            <div style={{ fontSize: "11.5px", color: C.text2 }}>{l}</div>
+            <Flip from={a} to={b} style={{ fontSize: "19px", fontWeight: 700, marginTop: "2px" }} />
+          </div>
         ))}
       </div>
 
-      <div style={{ margin: "0 14px", borderRadius: "18px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "16px 16px 10px", boxShadow: "0 10px 24px -18px rgba(31,27,22,.4)" }}>
+      {/* section heading */}
+      <div style={{ ...stack, margin: "18px 18px 10px", height: "20px" }}>
+        {[
+          ["vo-seca", "New orders", C.pending],
+          ["vo-b", "Preparing", C.preparing],
+          ["vo-secc", "Ready for pickup", C.prepared],
+        ].map(([k, t, c]) => (
+          <div key={k} className={`va ${k}`} style={{ ...cell, display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: 700 }}>
+            <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: c }} />
+            {t}
+            <span style={{ fontSize: "12px", color: C.text2, fontWeight: 500 }}>1</span>
+          </div>
+        ))}
+      </div>
+
+      {/* empty state, before the order arrives and after it is done */}
+      <div className="va vo-empty" style={{ position: "absolute", left: 0, right: 0, top: "270px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", padding: "0 40px" }}>
+        <span style={{ width: "56px", height: "56px", borderRadius: "50%", background: C.band, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={C.text2} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 13h5l1.5 3h5L16 13h5" />
+            <path d="M5.5 5h13L21 13v6H3v-6z" />
+          </svg>
+        </span>
+        <div style={{ fontSize: "16px", fontWeight: 700, marginTop: "14px" }}>No new orders</div>
+        <div style={{ fontSize: "13px", color: C.text2, marginTop: "4px" }}>New orders arrive here, with a ring.</div>
+      </div>
+
+      {/* the order */}
+      <div className="va vo-card" style={{ margin: "0 14px", borderRadius: "18px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "16px 16px 14px", boxShadow: "0 10px 24px -18px rgba(31,27,22,.4)" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div>
             <div style={{ fontSize: "16px", fontWeight: 700 }}>#K7Q2XD</div>
             <div style={{ fontSize: "12.5px", color: C.text2, marginTop: "2px" }}>Just now · Paid online</div>
           </div>
-          <span style={{ height: "26px", padding: "0 10px", borderRadius: "13px", background: C.goldWash, color: "#8A6A00", fontSize: "12px", fontWeight: 700, display: "inline-flex", alignItems: "center" }}>New order</span>
+          <span style={stack}>
+            <Chip label="Pending" color={C.pending} className="va vo-a" />
+            <Chip label="Preparing" color={C.preparing} className="va vo-b" />
+            <Chip label="Prepared" color={C.prepared} className="va vo-c" />
+          </span>
         </div>
         <div style={{ height: "1px", background: C.hairline, margin: "12px 0 6px" }} />
         <Item qty={2} name="Veg Steamed Momos" note="Full plate · Extra chutney" />
@@ -64,30 +151,69 @@ export default function VendorOrderScreen() {
           <span style={{ fontSize: "12.5px", color: C.text2 }}>You earn</span>
           <span style={{ fontSize: "17px", fontWeight: 700, color: C.green, letterSpacing: "-.3px" }}>₹212</span>
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "14px" }}>
-          <span style={{ fontSize: "12px", color: C.text2 }}>Accept within</span>
-          <span style={{ fontSize: "14px", fontWeight: 700, color: C.green }}>9:42</span>
+
+        {/* what the shop does next, one layer per status */}
+        <div style={{ position: "relative", height: "124px", marginTop: "14px" }}>
+          <div className="va vo-a" style={{ position: "absolute", inset: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: "12px", color: C.text2 }}>Accept within</span>
+              <span style={{ fontSize: "14px", fontWeight: 700, color: C.pending }}>9:42</span>
+            </div>
+            <div style={{ height: "3px", borderRadius: "2px", background: C.band, margin: "6px 0 12px" }}>
+              <div style={{ width: "97%", height: "3px", borderRadius: "2px", background: C.pending }} />
+            </div>
+            <Slider label="Slide to accept" n={1} />
+            <div style={{ textAlign: "center", fontSize: "13px", fontWeight: 600, color: C.text3, paddingTop: "10px" }}>Decline</div>
+          </div>
+          <div className="va vo-b" style={{ position: "absolute", inset: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: "12px", color: C.text2 }}>Ready in</span>
+              <span style={{ fontSize: "14px", fontWeight: 700, color: C.preparing }}>15 min</span>
+            </div>
+            <div style={{ height: "3px", borderRadius: "2px", background: C.band, margin: "6px 0 12px" }}>
+              <div style={{ width: "30%", height: "3px", borderRadius: "2px", background: C.preparing }} />
+            </div>
+            <Slider label="Slide to mark ready" n={2} />
+          </div>
+          <div className="va vo-c" style={{ position: "absolute", inset: 0 }}>
+            <div style={{ borderRadius: "12px", background: C.band, padding: "14px 16px" }}>
+              <div style={{ fontSize: "12px", color: C.text2 }}>Pickup PIN</div>
+              <div style={{ fontSize: "26px", fontWeight: 700, letterSpacing: "8px", marginTop: "4px" }}>4827</div>
+            </div>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "12px", fontSize: "13px", color: C.text2 }}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={C.text2} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="6" cy="17" r="3" />
+                <circle cx="18" cy="17" r="3" />
+                <path d="M9 17h6l-3-7H8M15 6h3l2 6" />
+              </svg>
+              Delivery partner
+            </div>
+          </div>
         </div>
-        <div style={{ height: "3px", borderRadius: "2px", background: C.band, marginTop: "6px" }}>
-          <div style={{ width: "97%", height: "3px", borderRadius: "2px", background: C.green }} />
-        </div>
-        <div style={{ position: "relative", height: "50px", borderRadius: "25px", background: "#E8F5E9", marginTop: "12px", display: "flex", alignItems: "center", justifyContent: "center", color: "#2E7D32", fontSize: "14px", fontWeight: 600 }}>
-          Slide to accept
-          <span style={{ position: "absolute", left: "4px", top: "4px", width: "42px", height: "42px", borderRadius: "50%", background: "#4CAF50", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M9 6l6 6-6 6" />
-            </svg>
-          </span>
-        </div>
-        <div style={{ textAlign: "center", fontSize: "13px", fontWeight: 600, color: C.text3, padding: "12px 0 4px" }}>Decline</div>
       </div>
 
-      <div style={{ margin: "12px 14px 0", borderRadius: "18px", background: C.surface, border: `1px solid ${C.hairline}`, padding: "14px 16px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ fontSize: "15px", fontWeight: 700 }}>#R5H8LC</div>
-          <span style={{ height: "24px", padding: "0 10px", borderRadius: "12px", background: "#E6F0E2", color: C.green, fontSize: "11.5px", fontWeight: 700, display: "inline-flex", alignItems: "center" }}>Preparing</span>
+      {/* Accept Order dialog (PreparationTimeDialog) */}
+      <div className="va vo-scrim" style={{ position: "absolute", inset: 0, background: "rgba(20,16,12,.42)" }} />
+      <div className="va vo-dialog" style={{ position: "absolute", left: "20px", right: "20px", top: "150px", borderRadius: "26px", background: "#fff", padding: "22px 20px 18px", textAlign: "center" }}>
+        <div style={{ fontSize: "22px", fontWeight: 700, color: "#000" }}>Accept Order</div>
+        <div style={{ fontSize: "14px", color: C.text2, marginTop: "4px" }}>Order #K7Q2XD</div>
+        <div style={{ fontSize: "16px", fontWeight: 600, color: "#000", marginTop: "18px" }}>How long will it take to prepare?</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "8px", marginTop: "14px" }}>
+          {["5m", "10m", "15m", "20m", "25m", "30m", "45m", "1h"].map((t) => (
+            <span key={t} style={{ height: "42px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", fontWeight: 600, background: t === "15m" ? C.green : C.band, color: t === "15m" ? "#fff" : C.text2 }}>
+              {t}
+            </span>
+          ))}
         </div>
-        <div style={{ fontSize: "14px", color: C.text2, marginTop: "6px" }}>3× Kurkure Momos · Ready in 15 min</div>
+        <div style={{ marginTop: "14px", borderRadius: "12px", background: "rgba(76,175,80,.1)", padding: "12px", fontSize: "16px", fontWeight: 700, color: C.success }}>Ready in 15 minutes</div>
+        <div style={{ fontSize: "11px", color: C.text2, marginTop: "8px" }}>Delivery partner will be assigned 2 mins before food is ready</div>
+        <div style={{ display: "flex", gap: "10px", marginTop: "16px" }}>
+          <span style={{ flex: 1, height: "44px", borderRadius: "22px", border: `1px solid ${C.hairline}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: 600, color: C.text2 }}>Cancel</span>
+          <span className="va vo-press" style={{ position: "relative", overflow: "hidden", flex: 1, height: "44px", borderRadius: "22px", background: C.success, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: 700, color: "#fff" }}>
+            Accept
+            <span className="va vo-tap" style={{ position: "absolute", left: "50%", top: "50%", width: "60px", height: "60px", margin: "-30px 0 0 -30px", borderRadius: "50%", background: "rgba(255,255,255,.55)" }} />
+          </span>
+        </div>
       </div>
     </div>
   );
