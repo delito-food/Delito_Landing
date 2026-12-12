@@ -6,12 +6,12 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import Phone from "@/components/delito/Phone";
 import LiveOnView from "@/components/delito/LiveOnView";
 import { Flip } from "@/components/delito/screens/VendorOrderScreen";
-import { FEATURED_RESTAURANTS, PHONE_DISPLAY, PHONE_TEL, SUPPORT_HOURS, WHATSAPP_URL } from "@/lib/site";
+import { BOOK_VISIT_URL, FEATURED_RESTAURANTS, PHONE_DISPLAY, PHONE_TEL, SUPPORT_HOURS, WHATSAPP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sell on Delito: List Your Restaurant or Food Stall in Hathras",
   description:
-    "Run a restaurant, cafe or street food stall in Hathras? List your menu on Delito, take orders in two slides on the Delito Vendor app, get paid within 2 days and let Delito riders deliver.",
+    "Run a restaurant, cafe or street food stall in Hathras? Book a free visit from the Delito team, take orders in two slides on the Delito Vendor app, get paid within 2 days and let Delito riders deliver.",
   alternates: {
     canonical: "/partner",
   },
@@ -56,16 +56,16 @@ const FLOW = [
 
 const STEPS = [
   {
-    title: "Call or WhatsApp us",
-    text: "Tell us your shop's name, what you cook and where you are in Hathras.",
+    title: "Book a team visit",
+    text: "Pick a day and a time online. A Delito team member calls you to confirm and comes to your shop. It's free.",
   },
   {
-    title: "Share your documents",
-    text: "FSSAI licence or registration, PAN, GSTIN if you are registered, bank account details, a few shop photos and your menu.",
+    title: "Keep your documents ready",
+    text: "FSSAI licence or registration, PAN, bank passbook, GSTIN if you are registered, and your menu card or price list.",
   },
   {
-    title: "We verify your shop",
-    text: "We check your documents and may visit the shop. Then we help you put your menu and photos on the app.",
+    title: "We sign you up at your shop",
+    text: "In one visit we take your documents, shop photos and menu. We check the documents and put your menu on the app.",
   },
   {
     title: "Start taking orders",
@@ -127,15 +127,19 @@ export default function PartnerPage() {
                 Vendor app in two slides, let our riders collect from your counter, and get your money within 2 days.
               </p>
               <div className="pt-cta">
-                <a className="btn btn-g" href={PHONE_TEL}>
-                  Call to get listed
+                <a className="btn btn-g" href={BOOK_VISIT_URL}>
+                  Book a team visit
                 </a>
                 <a className="btn btn-line" href={WHATSAPP_PARTNER}>
                   Message us on WhatsApp
                 </a>
               </div>
               <p className="page-meta">
-                {PHONE_DISPLAY}, {SUPPORT_HOURS}
+                Free visit to your shop. Prefer to talk? Call{" "}
+                <a href={PHONE_TEL} style={{ color: "inherit", textDecoration: "underline" }}>
+                  {PHONE_DISPLAY}
+                </a>
+                , {SUPPORT_HOURS}.
               </p>
             </div>
             <div className="page-art pt-hero">
@@ -269,7 +273,7 @@ export default function PartnerPage() {
             <div>
               <h2 className="h2">How to get listed</h2>
               <p className="lead" style={{ marginTop: "16px", maxWidth: "520px" }}>
-                Four steps, and our team walks you through each one in person or on the phone.
+                Four steps, and our team does most of the work with you at your shop.
               </p>
               <ol className="steps pt-steps">
                 {STEPS.map((s, i) => (
@@ -284,6 +288,9 @@ export default function PartnerPage() {
                   </li>
                 ))}
               </ol>
+              <a className="btn btn-g" href={BOOK_VISIT_URL} style={{ marginTop: "32px" }}>
+                Book a team visit
+              </a>
             </div>
             <div className="pt-how-art">
               <Image
@@ -321,13 +328,14 @@ export default function PartnerPage() {
         <section className="wrap sec pt-end-sec">
           <div className="band pt-band">
             <div className="pt-band-copy">
-              <h2>Put your shop on Delito</h2>
+              <h2>Want to be a part of Delito?</h2>
               <p>
-                Call or WhatsApp {PHONE_DISPLAY}. A person from the Delito team answers {SUPPORT_HOURS}.
+                Book a team visit and someone from Delito comes to your shop to sign you up, free. Prefer to talk? Call or
+                WhatsApp {PHONE_DISPLAY}, {SUPPORT_HOURS}.
               </p>
               <div className="band-actions" style={{ marginTop: "28px" }}>
-                <a className="btn btn-w" href={PHONE_TEL}>
-                  Call to get listed
+                <a className="btn btn-w" href={BOOK_VISIT_URL}>
+                  Book a team visit
                 </a>
                 <a className="btn btn-o" href={WHATSAPP_PARTNER}>
                   WhatsApp us

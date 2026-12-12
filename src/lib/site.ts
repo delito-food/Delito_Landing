@@ -3,6 +3,8 @@ export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com
 export const PHONE_DISPLAY = "+91 74175 48430";
 export const PHONE_TEL = "tel:+917417548430";
 export const WHATSAPP_URL = "https://wa.me/917417548430";
+// Shop owners book a Delito team visit here (onboarding platform, public page). ?src=partner marks where it came from.
+export const BOOK_VISIT_URL = "https://onboarding.delitocdn.live/book-visit?src=partner";
 export const SUPPORT_EMAIL = "Delitosupportt@gmail.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/delitoeats";
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61560328274744";
